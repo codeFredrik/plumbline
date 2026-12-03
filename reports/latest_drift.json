@@ -1,0 +1,91 @@
+{
+  "timestamp": "2026-11-27T16:13:28.932198+00:00",
+  "current_window": {
+    "start": "2026-10-28",
+    "end": "2026-11-26",
+    "rows": 583
+  },
+  "reference_window": {
+    "windows": [
+      {
+        "start": "2023-10-28",
+        "end": "2023-11-26"
+      },
+      {
+        "start": "2024-10-28",
+        "end": "2024-11-26"
+      },
+      {
+        "start": "2025-10-28",
+        "end": "2025-11-26"
+      }
+    ],
+    "rows": 2323
+  },
+  "residual_window": {
+    "start": "2026-03-17",
+    "end": "2026-04-15",
+    "window_days": 30
+  },
+  "drift_detected": true,
+  "should_retrain": false,
+  "retrain_blocked_by_circuit_breaker": true,
+  "sensor_circuit_breaker_halted": true,
+  "bengaluru_urban_outage_pct": 35.29,
+  "reasons": [
+    "Covariate drift PSI >= 0.25 on: et0_sum_30 (PSI=7.3801), precip_sum_30 (PSI=2.2811), soil_moisture_14 (PSI=3.0075)",
+    "Retrain blocked by Phase 1 sensor-outage circuit breaker (retrain_halted=True, bengaluru_urban_outage_pct=35.29% > 30.0%)"
+  ],
+  "drifted_features": [
+    "et0_sum_30",
+    "precip_sum_30",
+    "soil_moisture_14"
+  ],
+  "warning_features": [
+    "et0_sum_30",
+    "precip_sum_30",
+    "soil_moisture_14"
+  ],
+  "feature_psi": {
+    "precip_sum_30": 2.281146,
+    "et0_sum_30": 7.380118,
+    "daily_range_m": 0.086285,
+    "soil_moisture_14": 3.007546
+  },
+  "feature_wasserstein": {
+    "precip_sum_30": 0.563721,
+    "et0_sum_30": 0.910634,
+    "daily_range_m": 0.186378,
+    "soil_moisture_14": 0.807636
+  },
+  "prediction_wasserstein": 0.655527,
+  "rolling_rmse_ratio": 0.5608,
+  "directional_bias_m": 0.4746,
+  "residual_by_horizon": {
+    "h7": {
+      "model": "seasonal_naive",
+      "n_obs": 6,
+      "baseline_rmse": 1.6381,
+      "rolling_rmse": 0.1647,
+      "rmse_ratio": 0.1005,
+      "directional_bias_m": 0.0319
+    },
+    "h14": {
+      "model": "lstm_torch",
+      "n_obs": 6,
+      "baseline_rmse": 1.9865,
+      "rolling_rmse": 0.8761,
+      "rmse_ratio": 0.441,
+      "directional_bias_m": 0.4746
+    },
+    "h30": {
+      "model": "lstm_torch",
+      "n_obs": 382,
+      "baseline_rmse": 2.9913,
+      "rolling_rmse": 1.6775,
+      "rmse_ratio": 0.5608,
+      "directional_bias_m": -0.3983
+    }
+  },
+  "html_report_path": "reports/latest_drift.html"
+}

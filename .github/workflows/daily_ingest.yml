@@ -1,0 +1,40 @@
+name: Daily Ingest and Forecast
+
+on:
+  schedule:
+    # 02:00 UTC = 07:30 IST daily
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+jobs:
+  daily-ingest:
+    runs-on: ubuntu-latest
+    env:
+      DAGSHUB_USER: ${{ secrets.DAGSHUB_USER }}
+      DAGSHUB_TOKEN: ${{ secrets.DAGSHUB_TOKEN }}
+      DAGSHUB_REPO: ${{ secrets.DAGSHUB_REPO }}
+      MLFLOW_TRACKING_URI: ${{ secrets.MLFLOW_TRACKING_URI }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install locked dependencies
+        run: uv sync --locked
+
+      - name: Run Prefect Daily Ingest & Validation Flow
+        run: uv run python -m aquifer_ops.flows.prefect_ingest
+
+      - name: Upload Sensor Health and Forecast Artifacts
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: daily-ingest-reports
+          path: |
+            reports/phase1_sensor_health.json
+            reports/latest_forecasts.json

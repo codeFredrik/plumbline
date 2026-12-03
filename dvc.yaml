@@ -1,0 +1,75 @@
+stages:
+  ingest:
+    cmd: uv run python -m aquifer_ops.ingest
+    deps:
+      - configs/stations_bengaluru.yaml
+      - data/raw/gwl_tel_6_hourly_cgwb_ka_2021_2025.csv
+      - data/raw/gwl_tel_6_hourly_cgwb_ka_2026_2030.csv
+      - src/aquifer_ops/ingest/__main__.py
+      - src/aquifer_ops/ingest/nwdp_loader.py
+      - src/aquifer_ops/ingest/open_meteo.py
+    outs:
+      - data/interim/telemetry_6h.parquet
+      - data/interim/quarantine_ingest.parquet
+      - data/interim/weather_daily.parquet
+
+  validate:
+    cmd: uv run python -m aquifer_ops.validation.sensor_health
+    deps:
+      - configs/stations_bengaluru.yaml
+      - data/interim/telemetry_6h.parquet
+      - data/interim/quarantine_ingest.parquet
+      - data/interim/weather_daily.parquet
+      - src/aquifer_ops/validation/pandera_schemas.py
+      - src/aquifer_ops/validation/sensor_health.py
+    outs:
+      - data/curated/telemetry_daily.parquet
+      - data/curated/quarantine_audit.parquet
+      - data/curated/quarantine_jumps.parquet
+      - data/curated/sensor_health.parquet
+      - data/curated/weather_daily.parquet
+      - data/curated/aquifer.duckdb
+      - reports/phase1_sensor_health.json:
+          cache: false
+
+  build_panel:
+    cmd: uv run python -m aquifer_ops.features.panel_builder
+    deps:
+      - configs/stations_bengaluru.yaml
+      - data/curated/telemetry_daily.parquet
+      - data/curated/sensor_health.parquet
+      - data/curated/weather_daily.parquet
+      - src/aquifer_ops/features/panel_builder.py
+    outs:
+      - data/curated/panel_features.parquet
+
+  train_backtest:
+    cmd: uv run python -m aquifer_ops.models.backtest
+    deps:
+      - data/curated/panel_features.parquet
+      - src/aquifer_ops/models/naive.py
+      - src/aquifer_ops/models/lgbm_delta.py
+      - src/aquifer_ops/models/lstm_torch.py
+      - src/aquifer_ops/models/backtest.py
+    outs:
+      - data/curated/backtest_predictions.parquet
+      - reports/phase2_backtest.json:
+          cache: false
+
+  drift_monitor:
+    cmd: uv run python -m aquifer_ops.monitoring
+    deps:
+      - configs/drift.yaml
+      - data/curated/panel_features.parquet
+      - data/curated/backtest_predictions.parquet
+      - reports/phase1_sensor_health.json
+      - reports/phase2_backtest.json
+      - src/aquifer_ops/monitoring/__main__.py
+      - src/aquifer_ops/monitoring/decision.py
+      - src/aquifer_ops/monitoring/evidently_drift.py
+      - src/aquifer_ops/monitoring/residual_tracker.py
+    outs:
+      - reports/latest_drift.json:
+          cache: false
+      - reports/latest_drift.html:
+          cache: false

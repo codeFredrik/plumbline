@@ -1,0 +1,206 @@
+schema: '2.0'
+stages:
+  ingest:
+    cmd: uv run python -m aquifer_ops.ingest
+    deps:
+    - path: configs/stations_bengaluru.yaml
+      hash: md5
+      md5: b60ac54fbf6df154256bda43e98872e9
+      size: 6413
+    - path: data/raw/gwl_tel_6_hourly_cgwb_ka_2021_2025.csv
+      hash: md5
+      md5: 082b4d0a229d2f69ab86fe96fb2e5798
+      size: 120938586
+    - path: data/raw/gwl_tel_6_hourly_cgwb_ka_2026_2030.csv
+      hash: md5
+      md5: 8d76d351c9e0d8404611c21174e00065
+      size: 33919340
+    - path: src/aquifer_ops/ingest/__main__.py
+      hash: md5
+      md5: ccce8a853ae4eb60a039cc709682f63b
+      size: 2151
+    - path: src/aquifer_ops/ingest/nwdp_loader.py
+      hash: md5
+      md5: abad2abdf0610e5c07dab8cfc0236d6c
+      size: 15080
+    - path: src/aquifer_ops/ingest/open_meteo.py
+      hash: md5
+      md5: 3dda80a85ccb435ac1095ba8ae26cc8f
+      size: 23748
+    outs:
+    - path: data/interim/quarantine_ingest.parquet
+      hash: md5
+      md5: e1aaa458a76773559da84cfd6b5a4020
+      size: 156093
+    - path: data/interim/telemetry_6h.parquet
+      hash: md5
+      md5: 92273f202a5f611574f28fdca210a440
+      size: 5133109
+    - path: data/interim/weather_daily.parquet
+      hash: md5
+      md5: 255165ee0b2c14fc14ca08e0937b9f47
+      size: 832752
+  validate:
+    cmd: uv run python -m aquifer_ops.validation.sensor_health
+    deps:
+    - path: configs/stations_bengaluru.yaml
+      hash: md5
+      md5: b60ac54fbf6df154256bda43e98872e9
+      size: 6413
+    - path: data/interim/quarantine_ingest.parquet
+      hash: md5
+      md5: e1aaa458a76773559da84cfd6b5a4020
+      size: 156093
+    - path: data/interim/telemetry_6h.parquet
+      hash: md5
+      md5: 92273f202a5f611574f28fdca210a440
+      size: 5133109
+    - path: data/interim/weather_daily.parquet
+      hash: md5
+      md5: 255165ee0b2c14fc14ca08e0937b9f47
+      size: 832752
+    - path: src/aquifer_ops/validation/pandera_schemas.py
+      hash: md5
+      md5: 2a555a1f03420687dfaaa38975c8f06e
+      size: 5969
+    - path: src/aquifer_ops/validation/sensor_health.py
+      hash: md5
+      md5: 97e35e6b5dc7b6d5b591810bb36a8fa3
+      size: 31420
+    outs:
+    - path: data/curated/aquifer.duckdb
+      hash: md5
+      md5: 9af2041c1717d8bc165b107351b90b9f
+      size: 8400896
+    - path: data/curated/quarantine_audit.parquet
+      hash: md5
+      md5: c0a3cf2483f8ea92405abc50abaeba39
+      size: 278983
+    - path: data/curated/quarantine_jumps.parquet
+      hash: md5
+      md5: 94c60c042dac7c8f8425412fb70c89a8
+      size: 136253
+    - path: data/curated/sensor_health.parquet
+      hash: md5
+      md5: 088273603a77e44e36d19c443ec05f66
+      size: 18100
+    - path: data/curated/telemetry_daily.parquet
+      hash: md5
+      md5: f24df40de1895fae646f3fa9501ace3b
+      size: 1478700
+    - path: data/curated/weather_daily.parquet
+      hash: md5
+      md5: 255165ee0b2c14fc14ca08e0937b9f47
+      size: 832752
+    - path: reports/phase1_sensor_health.json
+      hash: md5
+      md5: 62feae2f9af2df188678c5ee42f96c97
+      size: 18809
+  build_panel:
+    cmd: uv run python -m aquifer_ops.features.panel_builder
+    deps:
+    - path: configs/stations_bengaluru.yaml
+      hash: md5
+      md5: b60ac54fbf6df154256bda43e98872e9
+      size: 6413
+    - path: data/curated/sensor_health.parquet
+      hash: md5
+      md5: 088273603a77e44e36d19c443ec05f66
+      size: 18100
+    - path: data/curated/telemetry_daily.parquet
+      hash: md5
+      md5: f24df40de1895fae646f3fa9501ace3b
+      size: 1478700
+    - path: data/curated/weather_daily.parquet
+      hash: md5
+      md5: 255165ee0b2c14fc14ca08e0937b9f47
+      size: 832752
+    - path: src/aquifer_ops/features/panel_builder.py
+      hash: md5
+      md5: dbdd4222610f9b1acbe173ba3836cdc7
+      size: 15162
+    outs:
+    - path: data/curated/panel_features.parquet
+      hash: md5
+      md5: 65e093def56ac450f6464c1afc3098f6
+      size: 27346594
+  train_backtest:
+    cmd: uv run python -m aquifer_ops.models.backtest
+    deps:
+    - path: data/curated/panel_features.parquet
+      hash: md5
+      md5: 65e093def56ac450f6464c1afc3098f6
+      size: 27346594
+    - path: src/aquifer_ops/models/backtest.py
+      hash: md5
+      md5: 135a87d036a70bb44a3321770dc52e77
+      size: 19571
+    - path: src/aquifer_ops/models/lgbm_delta.py
+      hash: md5
+      md5: 2e7b5c428a3eb2f0a9b1f86912eebe54
+      size: 5971
+    - path: src/aquifer_ops/models/lstm_torch.py
+      hash: md5
+      md5: 1a49d8809f1795257f85bd3acb97e7d3
+      size: 14752
+    - path: src/aquifer_ops/models/naive.py
+      hash: md5
+      md5: f6bb8c786182eb42926469bbcdfd7565
+      size: 4690
+    outs:
+    - path: data/curated/backtest_predictions.parquet
+      hash: md5
+      md5: 86aefd570aa748f8ce17a8f8db104b31
+      size: 8678982
+    - path: reports/phase2_backtest.json
+      hash: md5
+      md5: b151a4b75f0cae4a2862502aa0bf1cb1
+      size: 49298
+  drift_monitor:
+    cmd: uv run python -m aquifer_ops.monitoring
+    deps:
+    - path: configs/drift.yaml
+      hash: md5
+      md5: 4837ff26577ce2745188db941cb06dab
+      size: 409
+    - path: data/curated/backtest_predictions.parquet
+      hash: md5
+      md5: 86aefd570aa748f8ce17a8f8db104b31
+      size: 8678982
+    - path: data/curated/panel_features.parquet
+      hash: md5
+      md5: 65e093def56ac450f6464c1afc3098f6
+      size: 27346594
+    - path: reports/phase1_sensor_health.json
+      hash: md5
+      md5: 62feae2f9af2df188678c5ee42f96c97
+      size: 18809
+    - path: reports/phase2_backtest.json
+      hash: md5
+      md5: b151a4b75f0cae4a2862502aa0bf1cb1
+      size: 49298
+    - path: src/aquifer_ops/monitoring/__main__.py
+      hash: md5
+      md5: 025e56a91d349b816137bb8c31007936
+      size: 1927
+    - path: src/aquifer_ops/monitoring/decision.py
+      hash: md5
+      md5: c0a27602d6eece51ac4e13cc0ffa286b
+      size: 6174
+    - path: src/aquifer_ops/monitoring/evidently_drift.py
+      hash: md5
+      md5: 095c54d3df0520a5a22e793b7be9cc28
+      size: 8747
+    - path: src/aquifer_ops/monitoring/residual_tracker.py
+      hash: md5
+      md5: 738d24f7a2481ab16a346bc7f7248f06
+      size: 5957
+    outs:
+    - path: reports/latest_drift.html
+      hash: md5
+      md5: 0e734ba9b091a38eac09a959f597af52
+      size: 4109723
+    - path: reports/latest_drift.json
+      hash: md5
+      md5: 648b3da6360892104b75ec82e33f3eeb
+      size: 2333

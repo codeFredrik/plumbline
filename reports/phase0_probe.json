@@ -1,0 +1,1898 @@
+{
+  "generated_at_utc": "2026-11-27T14:16:52.889839+00:00",
+  "nwdp_cgwb": {
+    "datasets": {
+      "2026_2030": {
+        "download": {
+          "path": "C:\\Users\\Fredrik\\vscode_projects\\Projects\\Bengaluru_gw\\data\\raw\\gwl_tel_6_hourly_cgwb_ka_2026_2030.csv",
+          "cached": true,
+          "size_bytes": 33919340,
+          "resolved_url": "https://nwdp.nwic.gov.in/dataset/3782ba15-9b12-46a8-ae44-410b1f84020e/resource/b9a76d29-078e-4551-8092-e22f0e60bb45/download/gwl_tel_6_hourly_cgwb_ka_2026_2030.csv"
+        },
+        "summary": {
+          "columns": [
+            "SlNo",
+            "Station",
+            "Agency",
+            "State LGD Code",
+            "State",
+            "District LGD Code",
+            "District",
+            "Tehsil",
+            "Block",
+            "Village",
+            "River",
+            "Basin",
+            "Tributary",
+            "Subtributary",
+            "SubSubtributary",
+            "Local River",
+            "Latitude",
+            "Longitude",
+            "RL_MSL",
+            "Data Acquisition Time",
+            "Groundwater Level Telemetry 6 Hourly (meter)"
+          ],
+          "column_mapping": {
+            "station_code": null,
+            "station_name": "Station",
+            "district": "District",
+            "lat": "Latitude",
+            "lon": "Longitude",
+            "rl_msl": "RL_MSL",
+            "timestamp": "Data Acquisition Time",
+            "depth": "Groundwater Level Telemetry 6 Hourly (meter)"
+          },
+          "total_rows": 277020,
+          "unique_karnataka_stations": 388,
+          "min_timestamp": "2026-01-01T00:00:00",
+          "max_timestamp": "2026-11-26T00:00:00"
+        },
+        "bengaluru_station_count": 32,
+        "bengaluru_stations": [
+          {
+            "station_code": null,
+            "station_name": "Channenahalli_1",
+            "district": "Bangalore Rural",
+            "lat": 12.6667,
+            "lon": 77.25,
+            "rl_msl": 723.0,
+            "row_count": 575,
+            "min_date": "2026-01-01T00:00:00",
+            "max_date": "2026-11-22T00:00:00",
+            "raw_depth_min": -23.57,
+            "raw_depth_median": -3.73,
+            "raw_depth_max": -3.1,
+            "missing_6h_slots_pct": 55.8
+          },
+          {
+            "station_code": null,
+            "station_name": "Devanhalli_1",
+            "district": "Bangalore Rural",
+            "lat": 13.25,
+            "lon": 77.72,
+            "rl_msl": 906.0,
+            "row_count": 589,
+            "min_date": "2026-01-01T00:00:00",
+            "max_date": "2026-11-26T00:00:00",
+            "raw_depth_min": -18.14,
+            "raw_depth_median": -17.43,
+            "raw_depth_max": -16.1,
+            "missing_6h_slots_pct": 55.28
+          },
+          {
+            "station_code": null,
+            "station_name": "Dodballapur1_1",
+            "district": "Bangalore Rural",
+            "lat": 13.3083,
+            "lon": 77.5417,
+            "rl_msl": 901.0,
+            "row_count": 645,
+            "min_date": "2026-01-01T00:00:00",
+            "max_date": "2026-11-26T00:00:00",
+            "raw_depth_min": -18.56,
+            "raw_depth_median": -15.59,
+            "raw_depth_max": -11.43,
+            "missing_6h_slots_pct": 51.03
+          },
+          {
+            "station_code": null,
+            "station_name": "Harohalli_2",
+            "district": "Bangalore Rural",
+            "lat": 12.68,
+            "lon": 77.47,
+            "rl_msl": 699.0,
+            "row_count": 651,
+            "min_date": "2026-01-01T00:00:00",
+            "max_date": "2026-11-26T00:00:00",
+            "raw_depth_min": -18.8,
+            "raw_depth_median": -16.71,
+            "raw_depth_max": 1.81,
+            "missing_6h_slots_pct": 50.57
+          },
+          {
+            "station_code": null,
+            "station_name": "Horalagallu",
+            "district": "Bangalore Rural",
+            "lat": 12.48,
+            "lon": 77.399,
+            "rl_msl": 650.0,
+            "row_count": 649,
+            "min_date": "2026-01-01T00:00:00",
+            "max_date": "2026-11-26T00:00:00",
+            "raw_depth_min": -75.43,
+            "raw_depth_median": -27.29,
+            "raw_depth_max": 18.85,
+            "missing_6h_slots_pct": 50.72
+          },
+          {
+            "station_code": null,
+            "station_name": "Hosakote_1",
+            "district": "Bangalore Rural",
+            "lat": 13.07,
+            "lon": 77.78,
+            "rl_msl": 868.0,
+            "row_count": 578,
+            "min_date": "2026-01-01T00:00:00",
+            "max_date": "2026-11-26T00:00:00",
+            "raw_depth_min": -35.793,
+            "raw_depth_median": -34.424,
+            "raw_depth_max": 1.0,
+            "missing_6h_slots_pct": 56.11
+          },
+          {
+            "station_code": null,
+            "station_name": "Jalamangala_1",
+            "district": "Bangalore Rural",
+            "lat": 12.8167,
+            "lon": 77.2208,
+            "rl_msl": 820.0,
+            "row_count": 488,
+            "min_date": "2026-01-01T00:00:00",
+            "max_date": "2026-11-26T00:00:00",
+            "raw_depth_min": -17.49,
+            "raw_depth_median": -11.46,
+            "raw_depth_max": -0.01,
+            "missing_6h_slots_pct": 63.02
+          },
+          {
+            "station_code": null,
+            "station_name": "Kanakapura_1",
+            "district": "Bangalore Rural",
+            "lat": 12.5583,
+            "lon": 77.425,
+            "rl_msl": 629.0,
+            "row_count": 637,
+            "min_date": "2026-01-01T06:00:00",
+            "max_date": "2026-11-26T00:00:00",
+            "raw_depth_min": -7.6,
+            "raw_depth_median": -5.78,
+            "raw_depth_max": -4.56,
+            "missing_6h_slots_pct": 51.6
+          },
+          {
+            "station_code": null,
+            "station_name": "Kanasvadi_1",
+            "district": "Bangalore Rural",
+            "lat": 13.1875,
+            "lon": 77.4708,
+            "rl_msl": 874.0,
+            "row_count": 621,
+            "min_date": "2026-01-01T06:00:00",
+            "max_date": "2026-11-26T00:00:00",
+            "raw_depth_min": -61.037,
+            "raw_depth_median": 61.05,
+            "raw_depth_max": 61.15,
+            "missing_6h_slots_pct": 52.81
+          },
+          {
+            "station_code": null,
+            "station_name": "Kuduru Pz_1",
+            "district": "Bangalore Rural",
+            "lat": 13.1083,
+            "lon": 77.1625,
+            "rl_msl": 821.0,
+            "row_count": 401,
+            "min_date": "2026-01-01T00:00:00",
+            "max_date": "2026-05-06T00:00:00",
+            "raw_depth_min": -26.94,
+            "raw_depth_median": -25.38,
+            "raw_depth_max": -15.21,
+            "missing_6h_slots_pct": 19.96
+          },
+          {
+            "station_code": null,
+            "station_name": "Madhure_3",
+            "district": "Bangalore Rural",
+            "lat": 13.1947,
+            "lon": 77.4556,
+            "rl_msl": 850.0,
+            "row_count": 645,
+            "min_date": "2026-01-02T06:00:00",
+            "max_date": "2026-11-26T00:00:00",
+            "raw_depth_min": -60.71,
+            "raw_depth_median": -35.17,
+            "raw_depth_max": -21.07,
+            "missing_6h_slots_pct": 50.84
+          },
+          {
+            "station_code": null,
+            "station_name": "Magadi1_1",
+            "district": "Bangalore Rural",
+            "lat": 12.9583,
+            "lon": 77.2333,
+            "rl_msl": 864.0,
+            "row_count": 615,
+            "min_date": "2026-01-01T00:00:00",
+            "max_date": "2026-11-26T00:00:00",
+            "raw_depth_min": -16.87,
+            "raw_depth_median": -15.29,
+            "raw_depth_max": 0.02,
+            "missing_6h_slots_pct": 53.38
+          },
+          {
+            "station_code": null,
+            "station_name": "Solur_1",
+            "district": "Bangalore Rural",
+            "lat": 13.0667,
+            "lon": 77.25,
+            "rl_msl": 903.0,
+            "row_count": 643,
+            "min_date": "2026-01-01T00:00:00",
+            "max_date": "2026-11-26T00:00:00",
+            "raw_depth_min": -17.07,
+            "raw_depth_median": -14.48,
+            "raw_depth_max": 0.01,
+            "missing_6h_slots_pct": 51.25
+          },
+          {
+            "station_code": null,
+            "station_name": "Tippasandra",
+            "district": "Bangalore Rural",
+            "lat": 13.04,
+            "lon": 77.13,
+            "rl_msl": 650.0,
+            "row_count": 598,
+            "min_date": "2026-01-01T00:00:00",
+            "max_date": "2026-11-26T00:00:00",
+            "raw_depth_min": -48.62,
+            "raw_depth_median": -48.497,
+            "raw_depth_max": -35.49,
+            "missing_6h_slots_pct": 54.59
+          },
+          {
+            "station_code": null,
+            "station_name": "Yentiganahalli_1",
+            "district": "Bangalore Rural",
+            "lat": 13.0625,
+            "lon": 77.3458,
+            "rl_msl": 851.0,
+            "row_count": 544,
+            "min_date": "2026-01-01T00:00:00",
+            "max_date": "2026-11-23T00:00:00",
+            "raw_depth_min": -21.09,
+            "raw_depth_median": -18.19,
+            "raw_depth_max": -14.36,
+            "missing_6h_slots_pct": 58.31
+          },
+          {
+            "station_code": null,
+            "station_name": "Adugodi_1",
+            "district": "Bangalore Urban",
+            "lat": 12.94,
+            "lon": 77.7,
+            "rl_msl": 876.0,
+            "row_count": 647,
+            "min_date": "2026-01-01T00:00:00",
+            "max_date": "2026-11-26T00:00:00",
+            "raw_depth_min": -4.91,
+            "raw_depth_median": -4.06,
+            "raw_depth_max": -2.89,
+            "missing_6h_slots_pct": 50.87
+          },
+          {
+            "station_code": null,
+            "station_name": "Anekal_2",
+            "district": "Bangalore Urban",
+            "lat": 12.71,
+            "lon": 77.7,
+            "rl_msl": 933.0,
+            "row_count": 518,
+            "min_date": "2026-01-01T00:00:00",
+            "max_date": "2026-06-03T00:00:00",
+            "raw_depth_min": -19.15,
+            "raw_depth_median": -18.03,
+            "raw_depth_max": -16.35,
+            "missing_6h_slots_pct": 15.5
+          },
+          {
+            "station_code": null,
+            "station_name": "Bang Uni Ars Ls_1",
+            "district": "Bangalore Urban",
+            "lat": 12.75,
+            "lon": 77.51,
+            "rl_msl": 727.0,
+            "row_count": 293,
+            "min_date": "2026-01-01T00:00:00",
+            "max_date": "2026-11-16T00:00:00",
+            "raw_depth_min": -35.156,
+            "raw_depth_median": -21.71,
+            "raw_depth_max": -18.71,
+            "missing_6h_slots_pct": 77.06
+          },
+          {
+            "station_code": null,
+            "station_name": "Cubbon Park_1",
+            "district": "Bangalore Urban",
+            "lat": 12.97,
+            "lon": 77.59,
+            "rl_msl": 900.0,
+            "row_count": 576,
+            "min_date": "2026-01-01T00:00:00",
+            "max_date": "2026-11-26T00:00:00",
+            "raw_depth_min": -33.734,
+            "raw_depth_median": -30.29,
+            "raw_depth_max": -7.57,
+            "missing_6h_slots_pct": 56.26
+          },
+          {
+            "station_code": null,
+            "station_name": "Dasanapura_1",
+            "district": "Bangalore Urban",
+            "lat": 13.08,
+            "lon": 77.44,
+            "rl_msl": 848.0,
+            "row_count": 543,
+            "min_date": "2026-01-01T00:00:00",
+            "max_date": "2026-11-16T00:00:00",
+            "raw_depth_min": -34.129,
+            "raw_depth_median": -28.728,
+            "raw_depth_max": -24.515,
+            "missing_6h_slots_pct": 57.48
+          },
+          {
+            "station_code": null,
+            "station_name": "Hebbal2_2",
+            "district": "Bangalore Urban",
+            "lat": 13.04,
+            "lon": 77.57,
+            "rl_msl": 891.12,
+            "row_count": 361,
+            "min_date": "2026-01-01T00:00:00",
+            "max_date": "2026-11-26T00:00:00",
+            "raw_depth_min": -64.05,
+            "raw_depth_median": -52.77,
+            "raw_depth_max": -30.98,
+            "missing_6h_slots_pct": 72.59
+          },
+          {
+            "station_code": null,
+            "station_name": "Hesaraghatta Pz",
+            "district": "Bangalore Urban",
+            "lat": 13.13,
+            "lon": 77.48,
+            "rl_msl": 851.0,
+            "row_count": 592,
+            "min_date": "2026-01-01T00:00:00",
+            "max_date": "2026-11-26T00:00:00",
+            "raw_depth_min": -15.81,
+            "raw_depth_median": -13.57,
+            "raw_depth_max": -12.61,
+            "missing_6h_slots_pct": 55.05
+          },
+          {
+            "station_code": null,
+            "station_name": "Indian Institute Of Science_1",
+            "district": "Bangalore Urban",
+            "lat": 13.0275,
+            "lon": 77.5694,
+            "rl_msl": 951.0,
+            "row_count": 643,
+            "min_date": "2026-01-01T00:00:00",
+            "max_date": "2026-11-26T00:00:00",
+            "raw_depth_min": -15.371,
+            "raw_depth_median": 1.52,
+            "raw_depth_max": 17.8,
+            "missing_6h_slots_pct": 51.18
+          },
+          {
+            "station_code": null,
+            "station_name": "Indiranagar_1",
+            "district": "Bangalore Urban",
+            "lat": 12.97,
+            "lon": 77.64,
+            "rl_msl": 930.0,
+            "row_count": 213,
+            "min_date": "2026-01-01T00:00:00",
+            "max_date": "2026-11-26T00:00:00",
+            "raw_depth_min": -18.05,
+            "raw_depth_median": -17.08,
+            "raw_depth_max": -16.319,
+            "missing_6h_slots_pct": 83.83
+          },
+          {
+            "station_code": null,
+            "station_name": "Jayanagar_1",
+            "district": "Bangalore Urban",
+            "lat": 12.87,
+            "lon": 77.58,
+            "rl_msl": 925.0,
+            "row_count": 363,
+            "min_date": "2026-01-01T00:00:00",
+            "max_date": "2026-11-26T00:00:00",
+            "raw_depth_min": -11.37,
+            "raw_depth_median": -10.48,
+            "raw_depth_max": -8.25,
+            "missing_6h_slots_pct": 72.44
+          },
+          {
+            "station_code": null,
+            "station_name": "Kannamangala_2",
+            "district": "Bangalore Urban",
+            "lat": 13.0326,
+            "lon": 77.7581,
+            "rl_msl": 915.0,
+            "row_count": 567,
+            "min_date": "2026-01-01T00:00:00",
+            "max_date": "2026-11-20T00:00:00",
+            "raw_depth_min": -36.914,
+            "raw_depth_median": 61.65,
+            "raw_depth_max": 61.74,
+            "missing_6h_slots_pct": 56.15
+          },
+          {
+            "station_code": null,
+            "station_name": "Lalbagh Garden_1",
+            "district": "Bangalore Urban",
+            "lat": 12.95,
+            "lon": 77.59,
+            "rl_msl": 905.0,
+            "row_count": 361,
+            "min_date": "2026-01-01T00:00:00",
+            "max_date": "2026-11-26T00:00:00",
+            "raw_depth_min": -9.81,
+            "raw_depth_median": -8.44,
+            "raw_depth_max": -7.26,
+            "missing_6h_slots_pct": 72.59
+          },
+          {
+            "station_code": null,
+            "station_name": "Nimhans_1",
+            "district": "Bangalore Urban",
+            "lat": 12.94,
+            "lon": 77.59,
+            "rl_msl": 910.0,
+            "row_count": 564,
+            "min_date": "2026-01-01T00:00:00",
+            "max_date": "2026-11-26T00:00:00",
+            "raw_depth_min": -26.08,
+            "raw_depth_median": -10.145,
+            "raw_depth_max": 1.0,
+            "missing_6h_slots_pct": 57.18
+          },
+          {
+            "station_code": null,
+            "station_name": "Singasandra_1",
+            "district": "Bangalore Urban",
+            "lat": 12.87,
+            "lon": 77.65,
+            "rl_msl": 916.0,
+            "row_count": 525,
+            "min_date": "2026-01-01T00:00:00",
+            "max_date": "2026-11-26T00:00:00",
+            "raw_depth_min": -19.23,
+            "raw_depth_median": -15.295,
+            "raw_depth_max": 1.0,
+            "missing_6h_slots_pct": 60.14
+          },
+          {
+            "station_code": null,
+            "station_name": "Thalaghattapurapz_1",
+            "district": "Bangalore Urban",
+            "lat": 12.8694,
+            "lon": 77.5389,
+            "rl_msl": 889.0,
+            "row_count": 357,
+            "min_date": "2026-01-01T00:00:00",
+            "max_date": "2026-11-26T00:00:00",
+            "raw_depth_min": -8.8,
+            "raw_depth_median": -7.52,
+            "raw_depth_max": -5.523,
+            "missing_6h_slots_pct": 72.89
+          },
+          {
+            "station_code": null,
+            "station_name": "Varathur_1",
+            "district": "Bangalore Urban",
+            "lat": 12.93,
+            "lon": 77.74,
+            "rl_msl": 872.0,
+            "row_count": 283,
+            "min_date": "2026-01-01T00:00:00",
+            "max_date": "2026-11-16T00:00:00",
+            "raw_depth_min": -43.421,
+            "raw_depth_median": -33.55,
+            "raw_depth_max": -33.07,
+            "missing_6h_slots_pct": 77.84
+          },
+          {
+            "station_code": null,
+            "station_name": "Yelahanka_2",
+            "district": "Bangalore Urban",
+            "lat": 13.11,
+            "lon": 77.6,
+            "rl_msl": 845.0,
+            "row_count": 359,
+            "min_date": "2026-01-01T00:00:00",
+            "max_date": "2026-11-16T00:00:00",
+            "raw_depth_min": -16.9,
+            "raw_depth_median": -14.63,
+            "raw_depth_max": -1.782,
+            "missing_6h_slots_pct": 71.89
+          }
+        ]
+      },
+      "2021_2025": {
+        "download": {
+          "path": "C:\\Users\\Fredrik\\vscode_projects\\Projects\\Bengaluru_gw\\data\\raw\\gwl_tel_6_hourly_cgwb_ka_2021_2025.csv",
+          "cached": true,
+          "size_bytes": 120938586,
+          "resolved_url": "https://nwdp.nwic.gov.in/dataset/3782ba15-9b12-46a8-ae44-410b1f84020e/resource/cd3f04e8-966a-41d3-9c18-f0122a2f3a50/download/gwl_tel_6_hourly_cgwb_ka_2021_2025.csv"
+        },
+        "summary": {
+          "columns": [
+            "SlNo",
+            "Station",
+            "Agency",
+            "State LGD Code",
+            "State",
+            "District LGD Code",
+            "District",
+            "Tehsil",
+            "Block",
+            "Village",
+            "River",
+            "Basin",
+            "Tributary",
+            "Subtributary",
+            "SubSubtributary",
+            "Local River",
+            "Latitude",
+            "Longitude",
+            "RL_MSL",
+            "Data Acquisition Time",
+            "Groundwater Level Telemetry 6 Hourly (meter)"
+          ],
+          "column_mapping": {
+            "station_code": null,
+            "station_name": "Station",
+            "district": "District",
+            "lat": "Latitude",
+            "lon": "Longitude",
+            "rl_msl": "RL_MSL",
+            "timestamp": "Data Acquisition Time",
+            "depth": "Groundwater Level Telemetry 6 Hourly (meter)"
+          },
+          "total_rows": 983038,
+          "unique_karnataka_stations": 394,
+          "min_timestamp": "2022-12-29T12:00:00",
+          "max_timestamp": "2025-12-31T18:00:00"
+        },
+        "bengaluru_station_count": 32,
+        "bengaluru_stations": [
+          {
+            "station_code": null,
+            "station_name": "Channenahalli_1",
+            "district": "Bangalore Rural",
+            "lat": 12.6667,
+            "lon": 77.25,
+            "rl_msl": 723.0,
+            "row_count": 3169,
+            "min_date": "2023-07-15T18:00:00",
+            "max_date": "2025-12-31T18:00:00",
+            "raw_depth_min": -7.56,
+            "raw_depth_median": -3.66,
+            "raw_depth_max": -2.01,
+            "missing_6h_slots_pct": 12.0
+          },
+          {
+            "station_code": null,
+            "station_name": "Devanhalli_1",
+            "district": "Bangalore Rural",
+            "lat": 13.25,
+            "lon": 77.72,
+            "rl_msl": 906.0,
+            "row_count": 2723,
+            "min_date": "2023-06-20T06:00:00",
+            "max_date": "2025-12-31T18:00:00",
+            "raw_depth_min": -17.67,
+            "raw_depth_median": -16.93,
+            "raw_depth_max": 1.0,
+            "missing_6h_slots_pct": 26.49
+          },
+          {
+            "station_code": null,
+            "station_name": "Dodballapur1_1",
+            "district": "Bangalore Rural",
+            "lat": 13.3083,
+            "lon": 77.5417,
+            "rl_msl": 901.0,
+            "row_count": 3149,
+            "min_date": "2023-07-19T18:00:00",
+            "max_date": "2025-12-31T18:00:00",
+            "raw_depth_min": -20.36,
+            "raw_depth_median": -16.09,
+            "raw_depth_max": 1.0,
+            "missing_6h_slots_pct": 12.16
+          },
+          {
+            "station_code": null,
+            "station_name": "Harohalli_2",
+            "district": "Bangalore Rural",
+            "lat": 12.68,
+            "lon": 77.47,
+            "rl_msl": 699.0,
+            "row_count": 2915,
+            "min_date": "2023-07-15T12:00:00",
+            "max_date": "2025-12-31T18:00:00",
+            "raw_depth_min": -16.74,
+            "raw_depth_median": -13.79,
+            "raw_depth_max": 1.57,
+            "missing_6h_slots_pct": 19.18
+          },
+          {
+            "station_code": null,
+            "station_name": "Horalagallu",
+            "district": "Bangalore Rural",
+            "lat": 12.48,
+            "lon": 77.399,
+            "rl_msl": 650.0,
+            "row_count": 3012,
+            "min_date": "2023-06-20T06:00:00",
+            "max_date": "2025-12-31T18:00:00",
+            "raw_depth_min": -63.31,
+            "raw_depth_median": -18.96,
+            "raw_depth_max": 25.4,
+            "missing_6h_slots_pct": 18.66
+          },
+          {
+            "station_code": null,
+            "station_name": "Hosakote_1",
+            "district": "Bangalore Rural",
+            "lat": 13.07,
+            "lon": 77.78,
+            "rl_msl": 868.0,
+            "row_count": 3090,
+            "min_date": "2023-07-23T00:00:00",
+            "max_date": "2025-12-31T18:00:00",
+            "raw_depth_min": -34.541,
+            "raw_depth_median": -27.655,
+            "raw_depth_max": -18.61,
+            "missing_6h_slots_pct": 13.94
+          },
+          {
+            "station_code": null,
+            "station_name": "Jalamangala_1",
+            "district": "Bangalore Rural",
+            "lat": 12.8167,
+            "lon": 77.2208,
+            "rl_msl": 820.0,
+            "row_count": 2538,
+            "min_date": "2023-06-20T06:00:00",
+            "max_date": "2025-08-11T00:00:00",
+            "raw_depth_min": -12.93,
+            "raw_depth_median": -10.41,
+            "raw_depth_max": -6.05,
+            "missing_6h_slots_pct": 18.97
+          },
+          {
+            "station_code": null,
+            "station_name": "Kanakapura_1",
+            "district": "Bangalore Rural",
+            "lat": 12.5583,
+            "lon": 77.425,
+            "rl_msl": 629.0,
+            "row_count": 3144,
+            "min_date": "2023-07-15T12:00:00",
+            "max_date": "2025-12-31T00:00:00",
+            "raw_depth_min": -7.37,
+            "raw_depth_median": -5.0,
+            "raw_depth_max": 1.0,
+            "missing_6h_slots_pct": 12.64
+          },
+          {
+            "station_code": null,
+            "station_name": "Kanasvadi_1",
+            "district": "Bangalore Rural",
+            "lat": 13.1875,
+            "lon": 77.4708,
+            "rl_msl": 874.0,
+            "row_count": 3159,
+            "min_date": "2023-06-20T06:00:00",
+            "max_date": "2025-12-31T00:00:00",
+            "raw_depth_min": -29.2,
+            "raw_depth_median": -13.69,
+            "raw_depth_max": 61.14,
+            "missing_6h_slots_pct": 14.62
+          },
+          {
+            "station_code": null,
+            "station_name": "Kuduru Pz_1",
+            "district": "Bangalore Rural",
+            "lat": 13.1083,
+            "lon": 77.1625,
+            "rl_msl": 821.0,
+            "row_count": 3181,
+            "min_date": "2023-06-20T06:00:00",
+            "max_date": "2025-12-31T18:00:00",
+            "raw_depth_min": -38.05,
+            "raw_depth_median": -18.23,
+            "raw_depth_max": -8.66,
+            "missing_6h_slots_pct": 14.1
+          },
+          {
+            "station_code": null,
+            "station_name": "Madhure_3",
+            "district": "Bangalore Rural",
+            "lat": 13.1947,
+            "lon": 77.4556,
+            "rl_msl": 850.0,
+            "row_count": 2909,
+            "min_date": "2023-09-25T15:54:00",
+            "max_date": "2025-12-31T00:00:00",
+            "raw_depth_min": -60.42,
+            "raw_depth_median": -27.54,
+            "raw_depth_max": -15.75,
+            "missing_6h_slots_pct": 12.14
+          },
+          {
+            "station_code": null,
+            "station_name": "Magadi1_1",
+            "district": "Bangalore Rural",
+            "lat": 12.9583,
+            "lon": 77.2333,
+            "rl_msl": 864.0,
+            "row_count": 3187,
+            "min_date": "2023-06-20T06:00:00",
+            "max_date": "2025-12-31T18:00:00",
+            "raw_depth_min": -19.13,
+            "raw_depth_median": -12.66,
+            "raw_depth_max": -4.83,
+            "missing_6h_slots_pct": 13.93
+          },
+          {
+            "station_code": null,
+            "station_name": "Solur_1",
+            "district": "Bangalore Rural",
+            "lat": 13.0667,
+            "lon": 77.25,
+            "rl_msl": 903.0,
+            "row_count": 3175,
+            "min_date": "2023-06-20T06:00:00",
+            "max_date": "2025-12-31T18:00:00",
+            "raw_depth_min": -14.73,
+            "raw_depth_median": -12.63,
+            "raw_depth_max": -10.84,
+            "missing_6h_slots_pct": 14.26
+          },
+          {
+            "station_code": null,
+            "station_name": "Tippasandra",
+            "district": "Bangalore Rural",
+            "lat": 13.04,
+            "lon": 77.13,
+            "rl_msl": 650.0,
+            "row_count": 1598,
+            "min_date": "2024-07-10T11:31:00",
+            "max_date": "2025-12-31T18:00:00",
+            "raw_depth_min": -48.72,
+            "raw_depth_median": -33.03,
+            "raw_depth_max": -20.92,
+            "missing_6h_slots_pct": 25.98
+          },
+          {
+            "station_code": null,
+            "station_name": "Yentiganahalli_1",
+            "district": "Bangalore Rural",
+            "lat": 13.0625,
+            "lon": 77.3458,
+            "rl_msl": 851.0,
+            "row_count": 2225,
+            "min_date": "2023-06-27T06:00:00",
+            "max_date": "2025-12-31T18:00:00",
+            "raw_depth_min": -20.68,
+            "raw_depth_median": -13.12,
+            "raw_depth_max": -8.02,
+            "missing_6h_slots_pct": 39.46
+          },
+          {
+            "station_code": null,
+            "station_name": "Adugodi_1",
+            "district": "Bangalore Urban",
+            "lat": 12.94,
+            "lon": 77.7,
+            "rl_msl": 876.0,
+            "row_count": 3157,
+            "min_date": "2023-06-20T06:00:00",
+            "max_date": "2025-12-31T18:00:00",
+            "raw_depth_min": -4.8,
+            "raw_depth_median": -3.4,
+            "raw_depth_max": -1.52,
+            "missing_6h_slots_pct": 14.74
+          },
+          {
+            "station_code": null,
+            "station_name": "Anekal_2",
+            "district": "Bangalore Urban",
+            "lat": 12.71,
+            "lon": 77.7,
+            "rl_msl": 933.0,
+            "row_count": 2951,
+            "min_date": "2023-06-20T06:00:00",
+            "max_date": "2025-12-31T18:00:00",
+            "raw_depth_min": -19.39,
+            "raw_depth_median": -17.05,
+            "raw_depth_max": 1.0,
+            "missing_6h_slots_pct": 20.33
+          },
+          {
+            "station_code": null,
+            "station_name": "Bang Uni Ars Ls_1",
+            "district": "Bangalore Urban",
+            "lat": 12.75,
+            "lon": 77.51,
+            "rl_msl": 727.0,
+            "row_count": 2475,
+            "min_date": "2023-10-04T13:14:00",
+            "max_date": "2025-12-31T18:00:00",
+            "raw_depth_min": -33.54,
+            "raw_depth_median": -20.98,
+            "raw_depth_max": 1.0,
+            "missing_6h_slots_pct": 24.5
+          },
+          {
+            "station_code": null,
+            "station_name": "Cubbon Park_1",
+            "district": "Bangalore Urban",
+            "lat": 12.97,
+            "lon": 77.59,
+            "rl_msl": 900.0,
+            "row_count": 1340,
+            "min_date": "2023-09-30T18:00:00",
+            "max_date": "2025-12-31T18:00:00",
+            "raw_depth_min": -30.294,
+            "raw_depth_median": -25.441,
+            "raw_depth_max": 1.0,
+            "missing_6h_slots_pct": 59.31
+          },
+          {
+            "station_code": null,
+            "station_name": "Dasanapura_1",
+            "district": "Bangalore Urban",
+            "lat": 13.08,
+            "lon": 77.44,
+            "rl_msl": 848.0,
+            "row_count": 2651,
+            "min_date": "2023-08-16T12:00:00",
+            "max_date": "2025-12-31T18:00:00",
+            "raw_depth_min": -29.36,
+            "raw_depth_median": -25.25,
+            "raw_depth_max": -19.748,
+            "missing_6h_slots_pct": 23.69
+          },
+          {
+            "station_code": null,
+            "station_name": "Hebbal2_2",
+            "district": "Bangalore Urban",
+            "lat": 13.04,
+            "lon": 77.57,
+            "rl_msl": 891.12,
+            "row_count": 2566,
+            "min_date": "2023-09-13T06:00:00",
+            "max_date": "2025-12-31T18:00:00",
+            "raw_depth_min": -71.99,
+            "raw_depth_median": -52.96,
+            "raw_depth_max": -18.66,
+            "missing_6h_slots_pct": 23.7
+          },
+          {
+            "station_code": null,
+            "station_name": "Hesaraghatta Pz",
+            "district": "Bangalore Urban",
+            "lat": 13.13,
+            "lon": 77.48,
+            "rl_msl": 851.0,
+            "row_count": 3132,
+            "min_date": "2023-07-19T11:12:00",
+            "max_date": "2025-12-31T18:00:00",
+            "raw_depth_min": -14.96,
+            "raw_depth_median": -13.75,
+            "raw_depth_max": 1.0,
+            "missing_6h_slots_pct": 12.68
+          },
+          {
+            "station_code": null,
+            "station_name": "Indian Institute Of Science_1",
+            "district": "Bangalore Urban",
+            "lat": 13.0275,
+            "lon": 77.5694,
+            "rl_msl": 951.0,
+            "row_count": 2933,
+            "min_date": "2023-09-30T21:38:00",
+            "max_date": "2025-12-31T18:00:00",
+            "raw_depth_min": -10.37,
+            "raw_depth_median": -8.25,
+            "raw_depth_max": 1.0,
+            "missing_6h_slots_pct": 10.93
+          },
+          {
+            "station_code": null,
+            "station_name": "Indiranagar_1",
+            "district": "Bangalore Urban",
+            "lat": 12.97,
+            "lon": 77.64,
+            "rl_msl": 930.0,
+            "row_count": 2741,
+            "min_date": "2023-07-19T13:56:00",
+            "max_date": "2025-12-31T18:00:00",
+            "raw_depth_min": -17.47,
+            "raw_depth_median": -13.71,
+            "raw_depth_max": -8.62,
+            "missing_6h_slots_pct": 23.65
+          },
+          {
+            "station_code": null,
+            "station_name": "Jayanagar_1",
+            "district": "Bangalore Urban",
+            "lat": 12.87,
+            "lon": 77.58,
+            "rl_msl": 925.0,
+            "row_count": 2698,
+            "min_date": "2023-07-18T18:00:00",
+            "max_date": "2025-12-31T00:00:00",
+            "raw_depth_min": -12.59,
+            "raw_depth_median": -10.05,
+            "raw_depth_max": -7.58,
+            "missing_6h_slots_pct": 24.76
+          },
+          {
+            "station_code": null,
+            "station_name": "Kannamangala_2",
+            "district": "Bangalore Urban",
+            "lat": 13.0326,
+            "lon": 77.7581,
+            "rl_msl": 915.0,
+            "row_count": 3129,
+            "min_date": "2023-07-22T13:32:00",
+            "max_date": "2025-12-31T18:00:00",
+            "raw_depth_min": -33.18,
+            "raw_depth_median": 3.4,
+            "raw_depth_max": 61.71,
+            "missing_6h_slots_pct": 12.48
+          },
+          {
+            "station_code": null,
+            "station_name": "Lalbagh Garden_1",
+            "district": "Bangalore Urban",
+            "lat": 12.95,
+            "lon": 77.59,
+            "rl_msl": 905.0,
+            "row_count": 2729,
+            "min_date": "2023-07-19T14:51:00",
+            "max_date": "2025-12-31T18:00:00",
+            "raw_depth_min": -9.14,
+            "raw_depth_median": -6.65,
+            "raw_depth_max": 1.0,
+            "missing_6h_slots_pct": 23.93
+          },
+          {
+            "station_code": null,
+            "station_name": "Nimhans_1",
+            "district": "Bangalore Urban",
+            "lat": 12.94,
+            "lon": 77.59,
+            "rl_msl": 910.0,
+            "row_count": 3124,
+            "min_date": "2023-07-19T18:00:00",
+            "max_date": "2025-12-31T18:00:00",
+            "raw_depth_min": -14.11,
+            "raw_depth_median": -8.72,
+            "raw_depth_max": 1.0,
+            "missing_6h_slots_pct": 12.94
+          },
+          {
+            "station_code": null,
+            "station_name": "Singasandra_1",
+            "district": "Bangalore Urban",
+            "lat": 12.87,
+            "lon": 77.65,
+            "rl_msl": 916.0,
+            "row_count": 1983,
+            "min_date": "2023-06-20T06:00:00",
+            "max_date": "2025-12-31T18:00:00",
+            "raw_depth_min": -30.28,
+            "raw_depth_median": -27.79,
+            "raw_depth_max": 1.0,
+            "missing_6h_slots_pct": 46.45
+          },
+          {
+            "station_code": null,
+            "station_name": "Thalaghattapurapz_1",
+            "district": "Bangalore Urban",
+            "lat": 12.8694,
+            "lon": 77.5389,
+            "rl_msl": 889.0,
+            "row_count": 2737,
+            "min_date": "2023-07-18T18:00:00",
+            "max_date": "2025-12-31T18:00:00",
+            "raw_depth_min": -9.82,
+            "raw_depth_median": -6.69,
+            "raw_depth_max": -4.87,
+            "missing_6h_slots_pct": 23.74
+          },
+          {
+            "station_code": null,
+            "station_name": "Varathur_1",
+            "district": "Bangalore Urban",
+            "lat": 12.93,
+            "lon": 77.74,
+            "rl_msl": 872.0,
+            "row_count": 2609,
+            "min_date": "2023-06-20T06:00:00",
+            "max_date": "2025-11-27T00:00:00",
+            "raw_depth_min": -33.54,
+            "raw_depth_median": -32.12,
+            "raw_depth_max": -30.34,
+            "missing_6h_slots_pct": 26.8
+          },
+          {
+            "station_code": null,
+            "station_name": "Yelahanka_2",
+            "district": "Bangalore Urban",
+            "lat": 13.11,
+            "lon": 77.6,
+            "rl_msl": 845.0,
+            "row_count": 2642,
+            "min_date": "2023-06-20T06:00:00",
+            "max_date": "2025-12-31T00:00:00",
+            "raw_depth_min": -19.12,
+            "raw_depth_median": -14.99,
+            "raw_depth_max": -11.58,
+            "missing_6h_slots_pct": 28.59
+          }
+        ]
+      }
+    },
+    "combined_bengaluru_stations": [
+      {
+        "station_code": null,
+        "station_name": "Channenahalli_1",
+        "district": "Bangalore Rural",
+        "lat": 12.6667,
+        "lon": 77.25,
+        "rl_msl": 723.0,
+        "row_count": 3744,
+        "min_date": "2023-07-15T18:00:00",
+        "max_date": "2026-11-22T00:00:00",
+        "raw_depth_min": -23.57,
+        "raw_depth_median": -3.677,
+        "raw_depth_max": -2.01,
+        "missing_6h_slots_pct": 23.62
+      },
+      {
+        "station_code": null,
+        "station_name": "Devanhalli_1",
+        "district": "Bangalore Rural",
+        "lat": 13.25,
+        "lon": 77.72,
+        "rl_msl": 906.0,
+        "row_count": 3312,
+        "min_date": "2023-06-20T06:00:00",
+        "max_date": "2026-11-26T00:00:00",
+        "raw_depth_min": -18.14,
+        "raw_depth_median": -17.045,
+        "raw_depth_max": 1.0,
+        "missing_6h_slots_pct": 34.04
+      },
+      {
+        "station_code": null,
+        "station_name": "Dodballapur1_1",
+        "district": "Bangalore Rural",
+        "lat": 13.3083,
+        "lon": 77.5417,
+        "rl_msl": 901.0,
+        "row_count": 3794,
+        "min_date": "2023-07-19T18:00:00",
+        "max_date": "2026-11-26T00:00:00",
+        "raw_depth_min": -20.36,
+        "raw_depth_median": -15.98,
+        "raw_depth_max": 1.0,
+        "missing_6h_slots_pct": 22.6
+      },
+      {
+        "station_code": null,
+        "station_name": "Harohalli_2",
+        "district": "Bangalore Rural",
+        "lat": 12.68,
+        "lon": 77.47,
+        "rl_msl": 699.0,
+        "row_count": 3566,
+        "min_date": "2023-07-15T12:00:00",
+        "max_date": "2026-11-26T00:00:00",
+        "raw_depth_min": -18.8,
+        "raw_depth_median": -14.24,
+        "raw_depth_max": 1.81,
+        "missing_6h_slots_pct": 27.59
+      },
+      {
+        "station_code": null,
+        "station_name": "Horalagallu",
+        "district": "Bangalore Rural",
+        "lat": 12.48,
+        "lon": 77.399,
+        "rl_msl": 650.0,
+        "row_count": 3661,
+        "min_date": "2023-06-20T06:00:00",
+        "max_date": "2026-11-26T00:00:00",
+        "raw_depth_min": -75.43,
+        "raw_depth_median": -19.55,
+        "raw_depth_max": 25.4,
+        "missing_6h_slots_pct": 27.07
+      },
+      {
+        "station_code": null,
+        "station_name": "Hosakote_1",
+        "district": "Bangalore Rural",
+        "lat": 13.07,
+        "lon": 77.78,
+        "rl_msl": 868.0,
+        "row_count": 3668,
+        "min_date": "2023-07-23T00:00:00",
+        "max_date": "2026-11-26T00:00:00",
+        "raw_depth_min": -35.793,
+        "raw_depth_median": -27.98,
+        "raw_depth_max": 1.0,
+        "missing_6h_slots_pct": 25.3
+      },
+      {
+        "station_code": null,
+        "station_name": "Jalamangala_1",
+        "district": "Bangalore Rural",
+        "lat": 12.8167,
+        "lon": 77.2208,
+        "rl_msl": 820.0,
+        "row_count": 3026,
+        "min_date": "2023-06-20T06:00:00",
+        "max_date": "2026-11-26T00:00:00",
+        "raw_depth_min": -17.49,
+        "raw_depth_median": -10.8,
+        "raw_depth_max": -0.01,
+        "missing_6h_slots_pct": 39.74
+      },
+      {
+        "station_code": null,
+        "station_name": "Kanakapura_1",
+        "district": "Bangalore Rural",
+        "lat": 12.5583,
+        "lon": 77.425,
+        "rl_msl": 629.0,
+        "row_count": 3781,
+        "min_date": "2023-07-15T12:00:00",
+        "max_date": "2026-11-26T00:00:00",
+        "raw_depth_min": -7.6,
+        "raw_depth_median": -5.17,
+        "raw_depth_max": 1.0,
+        "missing_6h_slots_pct": 23.13
+      },
+      {
+        "station_code": null,
+        "station_name": "Kanasvadi_1",
+        "district": "Bangalore Rural",
+        "lat": 13.1875,
+        "lon": 77.4708,
+        "rl_msl": 874.0,
+        "row_count": 3780,
+        "min_date": "2023-06-20T06:00:00",
+        "max_date": "2026-11-26T00:00:00",
+        "raw_depth_min": -61.037,
+        "raw_depth_median": 4.42,
+        "raw_depth_max": 61.15,
+        "missing_6h_slots_pct": 24.7
+      },
+      {
+        "station_code": null,
+        "station_name": "Kuduru Pz_1",
+        "district": "Bangalore Rural",
+        "lat": 13.1083,
+        "lon": 77.1625,
+        "rl_msl": 821.0,
+        "row_count": 3582,
+        "min_date": "2023-06-20T06:00:00",
+        "max_date": "2026-05-06T00:00:00",
+        "raw_depth_min": -38.05,
+        "raw_depth_median": -18.86,
+        "raw_depth_max": -8.66,
+        "missing_6h_slots_pct": 14.8
+      },
+      {
+        "station_code": null,
+        "station_name": "Madhure_3",
+        "district": "Bangalore Rural",
+        "lat": 13.1947,
+        "lon": 77.4556,
+        "rl_msl": 850.0,
+        "row_count": 3554,
+        "min_date": "2023-09-25T15:54:00",
+        "max_date": "2026-11-26T00:00:00",
+        "raw_depth_min": -60.71,
+        "raw_depth_median": -28.73,
+        "raw_depth_max": -15.75,
+        "missing_6h_slots_pct": 23.26
+      },
+      {
+        "station_code": null,
+        "station_name": "Magadi1_1",
+        "district": "Bangalore Rural",
+        "lat": 12.9583,
+        "lon": 77.2333,
+        "rl_msl": 864.0,
+        "row_count": 3802,
+        "min_date": "2023-06-20T06:00:00",
+        "max_date": "2026-11-26T00:00:00",
+        "raw_depth_min": -19.13,
+        "raw_depth_median": -13.23,
+        "raw_depth_max": 0.02,
+        "missing_6h_slots_pct": 24.28
+      },
+      {
+        "station_code": null,
+        "station_name": "Solur_1",
+        "district": "Bangalore Rural",
+        "lat": 13.0667,
+        "lon": 77.25,
+        "rl_msl": 903.0,
+        "row_count": 3818,
+        "min_date": "2023-06-20T06:00:00",
+        "max_date": "2026-11-26T00:00:00",
+        "raw_depth_min": -17.07,
+        "raw_depth_median": -13.03,
+        "raw_depth_max": 0.01,
+        "missing_6h_slots_pct": 23.96
+      },
+      {
+        "station_code": null,
+        "station_name": "Tippasandra",
+        "district": "Bangalore Rural",
+        "lat": 13.04,
+        "lon": 77.13,
+        "rl_msl": 650.0,
+        "row_count": 2196,
+        "min_date": "2024-07-10T11:31:00",
+        "max_date": "2026-11-26T00:00:00",
+        "raw_depth_min": -48.72,
+        "raw_depth_median": -38.2075,
+        "raw_depth_max": -20.92,
+        "missing_6h_slots_pct": 36.82
+      },
+      {
+        "station_code": null,
+        "station_name": "Yentiganahalli_1",
+        "district": "Bangalore Rural",
+        "lat": 13.0625,
+        "lon": 77.3458,
+        "rl_msl": 851.0,
+        "row_count": 2769,
+        "min_date": "2023-06-27T06:00:00",
+        "max_date": "2026-11-23T00:00:00",
+        "raw_depth_min": -21.09,
+        "raw_depth_median": -13.48,
+        "raw_depth_max": -8.02,
+        "missing_6h_slots_pct": 44.4
+      },
+      {
+        "station_code": null,
+        "station_name": "Adugodi_1",
+        "district": "Bangalore Urban",
+        "lat": 12.94,
+        "lon": 77.7,
+        "rl_msl": 876.0,
+        "row_count": 3804,
+        "min_date": "2023-06-20T06:00:00",
+        "max_date": "2026-11-26T00:00:00",
+        "raw_depth_min": -4.91,
+        "raw_depth_median": -3.47,
+        "raw_depth_max": -1.52,
+        "missing_6h_slots_pct": 24.22
+      },
+      {
+        "station_code": null,
+        "station_name": "Anekal_2",
+        "district": "Bangalore Urban",
+        "lat": 12.71,
+        "lon": 77.7,
+        "rl_msl": 933.0,
+        "row_count": 3469,
+        "min_date": "2023-06-20T06:00:00",
+        "max_date": "2026-06-03T00:00:00",
+        "raw_depth_min": -19.39,
+        "raw_depth_median": -17.16,
+        "raw_depth_max": 1.0,
+        "missing_6h_slots_pct": 19.65
+      },
+      {
+        "station_code": null,
+        "station_name": "Bang Uni Ars Ls_1",
+        "district": "Bangalore Urban",
+        "lat": 12.75,
+        "lon": 77.51,
+        "rl_msl": 727.0,
+        "row_count": 2768,
+        "min_date": "2023-10-04T13:14:00",
+        "max_date": "2026-11-16T00:00:00",
+        "raw_depth_min": -35.156,
+        "raw_depth_median": -21.08,
+        "raw_depth_max": 1.0,
+        "missing_6h_slots_pct": 39.23
+      },
+      {
+        "station_code": null,
+        "station_name": "Cubbon Park_1",
+        "district": "Bangalore Urban",
+        "lat": 12.97,
+        "lon": 77.59,
+        "rl_msl": 900.0,
+        "row_count": 1916,
+        "min_date": "2023-09-30T18:00:00",
+        "max_date": "2026-11-26T00:00:00",
+        "raw_depth_min": -33.734,
+        "raw_depth_median": -30.151,
+        "raw_depth_max": 1.0,
+        "missing_6h_slots_pct": 58.44
+      },
+      {
+        "station_code": null,
+        "station_name": "Dasanapura_1",
+        "district": "Bangalore Urban",
+        "lat": 13.08,
+        "lon": 77.44,
+        "rl_msl": 848.0,
+        "row_count": 3194,
+        "min_date": "2023-08-16T12:00:00",
+        "max_date": "2026-11-16T00:00:00",
+        "raw_depth_min": -34.129,
+        "raw_depth_median": -25.6905,
+        "raw_depth_max": -19.748,
+        "missing_6h_slots_pct": 32.77
+      },
+      {
+        "station_code": null,
+        "station_name": "Hebbal2_2",
+        "district": "Bangalore Urban",
+        "lat": 13.04,
+        "lon": 77.57,
+        "rl_msl": 891.12,
+        "row_count": 2927,
+        "min_date": "2023-09-13T06:00:00",
+        "max_date": "2026-11-26T00:00:00",
+        "raw_depth_min": -71.99,
+        "raw_depth_median": -52.85,
+        "raw_depth_max": -18.66,
+        "missing_6h_slots_pct": 37.46
+      },
+      {
+        "station_code": null,
+        "station_name": "Hesaraghatta Pz",
+        "district": "Bangalore Urban",
+        "lat": 13.13,
+        "lon": 77.48,
+        "rl_msl": 851.0,
+        "row_count": 3724,
+        "min_date": "2023-07-19T11:12:00",
+        "max_date": "2026-11-26T00:00:00",
+        "raw_depth_min": -15.81,
+        "raw_depth_median": -13.715,
+        "raw_depth_max": 1.0,
+        "missing_6h_slots_pct": 24.06
+      },
+      {
+        "station_code": null,
+        "station_name": "Indian Institute Of Science_1",
+        "district": "Bangalore Urban",
+        "lat": 13.0275,
+        "lon": 77.5694,
+        "rl_msl": 951.0,
+        "row_count": 3576,
+        "min_date": "2023-09-30T21:38:00",
+        "max_date": "2026-11-26T00:00:00",
+        "raw_depth_min": -15.371,
+        "raw_depth_median": -7.75,
+        "raw_depth_max": 17.8,
+        "missing_6h_slots_pct": 22.43
+      },
+      {
+        "station_code": null,
+        "station_name": "Indiranagar_1",
+        "district": "Bangalore Urban",
+        "lat": 12.97,
+        "lon": 77.64,
+        "rl_msl": 930.0,
+        "row_count": 2954,
+        "min_date": "2023-07-19T13:56:00",
+        "max_date": "2026-11-26T00:00:00",
+        "raw_depth_min": -18.05,
+        "raw_depth_median": -13.86,
+        "raw_depth_max": -8.62,
+        "missing_6h_slots_pct": 39.81
+      },
+      {
+        "station_code": null,
+        "station_name": "Jayanagar_1",
+        "district": "Bangalore Urban",
+        "lat": 12.87,
+        "lon": 77.58,
+        "rl_msl": 925.0,
+        "row_count": 3061,
+        "min_date": "2023-07-18T18:00:00",
+        "max_date": "2026-11-26T00:00:00",
+        "raw_depth_min": -12.59,
+        "raw_depth_median": -10.11,
+        "raw_depth_max": -7.58,
+        "missing_6h_slots_pct": 37.61
+      },
+      {
+        "station_code": null,
+        "station_name": "Kannamangala_2",
+        "district": "Bangalore Urban",
+        "lat": 13.0326,
+        "lon": 77.7581,
+        "rl_msl": 915.0,
+        "row_count": 3696,
+        "min_date": "2023-07-22T13:32:00",
+        "max_date": "2026-11-20T00:00:00",
+        "raw_depth_min": -36.914,
+        "raw_depth_median": 12.695,
+        "raw_depth_max": 61.74,
+        "missing_6h_slots_pct": 24.08
+      },
+      {
+        "station_code": null,
+        "station_name": "Lalbagh Garden_1",
+        "district": "Bangalore Urban",
+        "lat": 12.95,
+        "lon": 77.59,
+        "rl_msl": 905.0,
+        "row_count": 3090,
+        "min_date": "2023-07-19T14:51:00",
+        "max_date": "2026-11-26T00:00:00",
+        "raw_depth_min": -9.81,
+        "raw_depth_median": -6.875,
+        "raw_depth_max": 1.0,
+        "missing_6h_slots_pct": 37.0
+      },
+      {
+        "station_code": null,
+        "station_name": "Nimhans_1",
+        "district": "Bangalore Urban",
+        "lat": 12.94,
+        "lon": 77.59,
+        "rl_msl": 910.0,
+        "row_count": 3688,
+        "min_date": "2023-07-19T18:00:00",
+        "max_date": "2026-11-26T00:00:00",
+        "raw_depth_min": -26.08,
+        "raw_depth_median": -9.03,
+        "raw_depth_max": 1.0,
+        "missing_6h_slots_pct": 24.83
+      },
+      {
+        "station_code": null,
+        "station_name": "Singasandra_1",
+        "district": "Bangalore Urban",
+        "lat": 12.87,
+        "lon": 77.65,
+        "rl_msl": 916.0,
+        "row_count": 2508,
+        "min_date": "2023-06-20T06:00:00",
+        "max_date": "2026-11-26T00:00:00",
+        "raw_depth_min": -30.28,
+        "raw_depth_median": -26.62,
+        "raw_depth_max": 1.0,
+        "missing_6h_slots_pct": 50.04
+      },
+      {
+        "station_code": null,
+        "station_name": "Thalaghattapurapz_1",
+        "district": "Bangalore Urban",
+        "lat": 12.8694,
+        "lon": 77.5389,
+        "rl_msl": 889.0,
+        "row_count": 3094,
+        "min_date": "2023-07-18T18:00:00",
+        "max_date": "2026-11-26T00:00:00",
+        "raw_depth_min": -9.82,
+        "raw_depth_median": -6.75,
+        "raw_depth_max": -4.87,
+        "missing_6h_slots_pct": 36.93
+      },
+      {
+        "station_code": null,
+        "station_name": "Varathur_1",
+        "district": "Bangalore Urban",
+        "lat": 12.93,
+        "lon": 77.74,
+        "rl_msl": 872.0,
+        "row_count": 2892,
+        "min_date": "2023-06-20T06:00:00",
+        "max_date": "2026-11-16T00:00:00",
+        "raw_depth_min": -43.421,
+        "raw_depth_median": -32.19,
+        "raw_depth_max": -30.34,
+        "missing_6h_slots_pct": 41.93
+      },
+      {
+        "station_code": null,
+        "station_name": "Yelahanka_2",
+        "district": "Bangalore Urban",
+        "lat": 13.11,
+        "lon": 77.6,
+        "rl_msl": 845.0,
+        "row_count": 3001,
+        "min_date": "2023-06-20T06:00:00",
+        "max_date": "2026-11-16T00:00:00",
+        "raw_depth_min": -19.12,
+        "raw_depth_median": -14.94,
+        "raw_depth_max": -1.782,
+        "missing_6h_slots_pct": 39.74
+      }
+    ]
+  },
+  "india_wris": {
+    "swagger_ui_status": 200,
+    "openapi_spec_url": "https://indiawris.gov.in/v3/api-docs",
+    "gwl_endpoints": [
+      {
+        "path": "/Dataset/Ground Water Level",
+        "method": "POST",
+        "summary": null,
+        "tags": [
+          "Data API Based On Admin Hierarchy"
+        ],
+        "parameters": [
+          {
+            "name": "stateName",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Example = Odisha"
+          },
+          {
+            "name": "districtName",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Example = Baleshwar"
+          },
+          {
+            "name": "agencyName",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Example = CGWB"
+          },
+          {
+            "name": "startdate",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Example = 2023-11-01"
+          },
+          {
+            "name": "enddate",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Example = 2024-10-31"
+          },
+          {
+            "name": "download",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false
+            },
+            "description": null
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "minimum": 0,
+              "type": "integer",
+              "format": "int32"
+            },
+            "description": " Default Value '0'"
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "maximum": 1000,
+              "minimum": 1,
+              "type": "integer",
+              "format": "int32"
+            },
+            "description": " Value must be greater than 1 and  maximum 1000 number of records to return"
+          }
+        ],
+        "request_body_schema": {},
+        "response_200_schema": {
+          "application/json": {
+            "type": "object",
+            "properties": {
+              "statusCode": {
+                "type": "integer",
+                "format": "int32"
+              },
+              "message": {
+                "type": "string"
+              },
+              "data": {
+                "type": "object"
+              }
+            }
+          },
+          "application/xml": {
+            "type": "object",
+            "properties": {
+              "statusCode": {
+                "type": "integer",
+                "format": "int32"
+              },
+              "message": {
+                "type": "string"
+              },
+              "data": {
+                "type": "object"
+              }
+            }
+          },
+          "text/csv": {
+            "type": "object",
+            "properties": {
+              "statusCode": {
+                "type": "integer",
+                "format": "int32"
+              },
+              "message": {
+                "type": "string"
+              },
+              "data": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "selected_endpoint": {
+      "path": "/Dataset/Ground Water Level",
+      "method": "POST",
+      "summary": null,
+      "tags": [
+        "Data API Based On Admin Hierarchy"
+      ],
+      "parameters": [
+        {
+          "name": "stateName",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "description": "Example = Odisha"
+        },
+        {
+          "name": "districtName",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "description": "Example = Baleshwar"
+        },
+        {
+          "name": "agencyName",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "description": "Example = CGWB"
+        },
+        {
+          "name": "startdate",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "description": "Example = 2023-11-01"
+        },
+        {
+          "name": "enddate",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "description": "Example = 2024-10-31"
+        },
+        {
+          "name": "download",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "boolean",
+            "default": false
+          },
+          "description": null
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "minimum": 0,
+            "type": "integer",
+            "format": "int32"
+          },
+          "description": " Default Value '0'"
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "maximum": 1000,
+            "minimum": 1,
+            "type": "integer",
+            "format": "int32"
+          },
+          "description": " Value must be greater than 1 and  maximum 1000 number of records to return"
+        }
+      ],
+      "request_body_schema": {},
+      "response_200_schema": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "statusCode": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "message": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            }
+          }
+        },
+        "application/xml": {
+          "type": "object",
+          "properties": {
+            "statusCode": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "message": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            }
+          }
+        },
+        "text/csv": {
+          "type": "object",
+          "properties": {
+            "statusCode": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "message": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    },
+    "live_test_request": {
+      "url": "https://indiawris.gov.in/Dataset/Ground%20Water%20Level?stateName=Karnataka&districtName=Bengaluru+Urban&agencyName=CGWB&startdate=2026-11-20&enddate=2026-11-27&page=0&size=10",
+      "method": "POST",
+      "query_params": {
+        "stateName": "Karnataka",
+        "districtName": "Bengaluru Urban",
+        "agencyName": "CGWB",
+        "startdate": "2026-11-20",
+        "enddate": "2026-11-27",
+        "page": 0,
+        "size": 10
+      },
+      "json_body": null,
+      "http_status": 200,
+      "latency_ms": 162.05,
+      "record_count": 0,
+      "sample_keys": [
+        "statusCode",
+        "message",
+        "data"
+      ],
+      "response_excerpt": {
+        "statusCode": 500,
+        "message": "No data found for the given criteria.",
+        "data": "<list len=0>"
+      }
+    },
+    "error": null,
+    "attempted_urls": [
+      "https://indiawris.gov.in/swagger-ui/index.html",
+      "https://indiawris.gov.in/swagger-ui/swagger-initializer.js",
+      "https://indiawris.gov.in/v3/api-docs/swagger-config",
+      "https://indiawris.gov.in/v3/api-docs/swagger-config",
+      "https://indiawris.gov.in/swagger-resources",
+      "https://indiawris.gov.in/v3/api-docs"
+    ]
+  },
+  "open_meteo": {
+    "location": {
+      "name": "Adugodi",
+      "lat": 12.94,
+      "lon": 77.7
+    },
+    "archive_api": {
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=12.94&longitude=77.7&start_date=2026-11-15&end_date=2026-11-21&daily=precipitation_sum%2Cet0_fao_evapotranspiration%2Ctemperature_2m_mean%2Csoil_moisture_28_to_100cm_mean&timezone=Asia%2FKolkata",
+      "http_status": 200,
+      "latency_ms": 807.44,
+      "start_date": "2026-11-15",
+      "end_date": "2026-11-21",
+      "row_count": 7,
+      "null_counts": {
+        "precipitation_sum": 0,
+        "et0_fao_evapotranspiration": 0,
+        "temperature_2m_mean": 0,
+        "soil_moisture_28_to_100cm_mean": 0
+      }
+    },
+    "forecast_api": {
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=12.94&longitude=77.7&forecast_days=7&daily=precipitation_sum%2Cet0_fao_evapotranspiration%2Ctemperature_2m_mean%2Csoil_moisture_28_to_100cm_mean&timezone=Asia%2FKolkata",
+      "http_status": 200,
+      "latency_ms": 837.9,
+      "start_date": "2026-11-27",
+      "end_date": "2026-12-03",
+      "row_count": 7,
+      "null_counts": {
+        "precipitation_sum": 0,
+        "et0_fao_evapotranspiration": 0,
+        "temperature_2m_mean": 0,
+        "soil_moisture_28_to_100cm_mean": 0
+      }
+    }
+  }
+}

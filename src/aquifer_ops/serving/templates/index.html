@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plumbline — Bengaluru Groundwater Telemetry &amp; Drift Workbench</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F4F1EA'/%3E%3Cline x1='16' y1='4' x2='16' y2='18' stroke='%23181B1D' stroke-width='2'/%3E%3Cpolygon points='11,18 21,18 16,28' fill='%231D4E5F'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script>
+  <link rel="stylesheet" href="/static/workbench.css?v=5.8" />
+  <script src="/static/workbench.js?v=5.8" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- 1. Editorial Broadsheet Masthead -->
+    <header class="masthead anim-enter anim-d1">
+      <div class="masthead-top-rule"></div>
+      <div class="masthead-main">
+        <div class="masthead-brand">
+          <div class="masthead-kicker mono">CGWB DWLR OBSERVATORY &middot; BENGALURU &amp; KARNATAKA</div>
+          <h1 class="masthead-wordmark">PLUMBLINE</h1>
+          <p class="masthead-subtitle">
+            Bengaluru Groundwater Telemetry, Forecasting &amp; Drift Workbench
+          </p>
+        </div>
+        <div class="masthead-status-strip" aria-label="Operational telemetry status">
+          <div class="status-cell">
+            <span class="status-label mono">LAST TELEMETRY</span>
+            <span class="status-value mono">{{ dataset_max_ts }}</span>
+          </div>
+          <div class="status-cell">
+            <span class="status-label mono">ACTIVE MODELS</span>
+            <span class="status-value mono">
+              h14 / h30 @champion
+              {% if mlflow_run_ids %}
+              <span class="status-sub mono">({{ mlflow_run_ids | length }} runs)</span>
+              {% endif %}
+            </span>
+          </div>
+          <div class="status-cell">
+            <span class="status-label mono">URBAN SENSORS</span>
+            <span class="status-value mono">
+              <span class="txt-ok">{{ urban_counts.ok }} OK</span>
+              &middot;
+              <span class="txt-stale">{{ urban_counts.stale }} STALE</span>
+              &middot;
+              <span class="txt-crit">{{ urban_counts.corrupted }} CORR</span>
+            </span>
+          </div>
+          <nav class="status-links" aria-label="Service endpoints">
+            <a href="/docs" target="_blank" rel="noopener" class="nav-chip mono">/docs</a>
+            <a href="/health" target="_blank" rel="noopener" class="nav-chip mono">/health</a>
+          </nav>
+        </div>
+      </div>
+      <div class="masthead-bottom-rule"></div>
+    </header>
+
+    <!-- 2. Sensor-Outage Circuit Breaker Strip -->
+    <section
+      class="circuit-strip anim-enter anim-d2 {% if retrain_halted or retrain_blocked %}circuit-halted{% else %}circuit-nominal{% endif %}"
+      aria-label="Retrain circuit breaker status"
+    >
+      <div class="circuit-left">
+        <span class="cb-dot-wrap" aria-hidden="true">
+          <span class="cb-dot"></span>
+        </span>
+        <span class="circuit-tag mono">CIRCUIT BREAKER</span>
+        <span class="circuit-msg">
+          {% if retrain_halted or retrain_blocked %}
+            Automated retraining <strong>HALTED</strong> &mdash; Bengaluru Urban sensor outage at
+            <span class="mono">{{ "%.1f"|format(urban_outage_pct) }}%</span> (exceeds {{ "%.1f"|format(circuit_breaker_threshold_pct) }}% threshold). Forecasts stay active via validated @champion artifacts.
+          {% else %}
+            Retrain gate <strong>NOMINAL</strong> &mdash; Bengaluru Urban sensor outage at
+            <span class="mono">{{ "%.1f"|format(urban_outage_pct) }}%</span> (below {{ "%.1f"|format(circuit_breaker_threshold_pct) }}% threshold).
+          {% endif %}
+        </span>
+      </div>
+      <div class="circuit-right mono">
+        OUTAGE {{ "%.1f"|format(urban_outage_pct) }}% / {{ "%.1f"|format(circuit_breaker_threshold_pct) }}% CAP
+      </div>
+    </section>
+
+    <!-- 3. Compact 3-Column Field Briefing Strip -->
+    <section class="sheet briefing-band anim-enter anim-d2" id="briefing-panel" aria-label="Workbench briefing">
+      <div class="briefing-header">
+        <div class="briefing-title-group">
+          <span class="section-eyebrow mono">FIELD BRIEFING</span>
+          <span class="briefing-sub">Operational guide for hydrologists and MLOps reviewers</span>
+        </div>
+        <button type="button" id="briefing-toggle" class="ghost-btn mono" aria-expanded="true" aria-controls="briefing-grid">
+          Hide Guide
+        </button>
+      </div>
+      <div class="briefing-grid" id="briefing-grid">
+        <article class="briefing-col">
+          <h2 class="briefing-col-title">What Plumbline Tracks</h2>
+          <p class="briefing-col-body">
+            Positive <code class="mono">depth_bgl_m</code> across live CGWB telemetric DWLRs (higher = deeper drawdown), rolled up strictly to the 6 official CGWB assessment blocks.
+          </p>
+        </article>
+        <article class="briefing-col">
+          <h2 class="briefing-col-title">How to Read the Workbench</h2>
+          <p class="briefing-col-body">
+            Pick a station in the leaderboard to inspect its 180-day hydrograph (inverted Y-axis), compare LSTM vs. LGBM-Delta forecasts, and simulate climate/pumping shocks.
+          </p>
+        </article>
+        <article class="briefing-col">
+          <h2 class="briefing-col-title">Live MLOps Safeguard</h2>
+          <p class="briefing-col-body">
+            Evidently v0.7+ tracks calendar-matched PSI and bias; when Urban outages top {{ "%.1f"|format(circuit_breaker_threshold_pct) }}%, the circuit breaker halts retraining automatically.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Primary Telemetry & Simulation Workbench -->
+    <main class="workbench-grid">
+      <!-- Left Rail: Station Cohort Leaderboard -->
+      <aside class="sheet leaderboard-panel anim-enter anim-d3" aria-label="Station cohort leaderboard">
+        <div class="panel-header">
+          <div>
+            <span class="section-eyebrow mono">COHORT LEADERBOARD</span>
+            <h2 class="panel-title">CGWB DWLR Stations</h2>
+          </div>
+        </div>
+
+        <div class="filter-section">
+          <div class="filter-label mono">ASSESSMENT BLOCK</div>
+          <div id="block-filter-strip" class="block-filter-grid" role="group" aria-label="Filter by CGWB block"></div>
+          <div class="toggle-row">
+            <label class="check-label">
+              <input type="checkbox" id="toggle-rural" />
+              <span>Include Rural Buffer</span>
+            </label>
+            <label class="check-label">
+              <input type="checkbox" id="toggle-hide-inactive" />
+              <span>Hide Corrupted</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="leaderboard-scroll">
+          <table class="leaderboard-table">
+            <thead>
+              <tr>
+                <th>Station</th>
+                <th>Block</th>
+                <th>Status / Origin</th>
+                <th class="num">Depth (m)</th>
+                <th class="num">30d &Delta;</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-tbody">
+              <tr>
+                <td colspan="5" class="empty-cell mono">Loading station cohort...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </aside>
+
+      <!-- Right Column: Station Detail, Hydrograph, Simulator -->
+      <section class="detail-stack">
+        <!-- Station Header + 4-Cell KPI Strip -->
+        <section class="sheet station-header-panel anim-enter anim-d3" aria-label="Selected station telemetry">
+          <div class="station-title-row">
+            <div>
+              <div class="station-eyebrow-row">
+                <span class="mono" id="detail-block-meta">--</span>
+                <span class="meta-sep">&middot;</span>
+                <span class="mono" id="detail-coords-meta">--</span>
+              </div>
+              <h2 id="detail-station-name" class="station-name">Select a station</h2>
+              <p id="detail-iisc-note" class="station-note">--</p>
+            </div>
+            <div id="detail-status-pill" class="status-pill mono">--</div>
+          </div>
+
+          <div class="readout-strip" id="station-readout-strip">
+            <div class="readout-cell">
+              <span class="readout-label mono">CURRENT DEPTH</span>
+              <span id="readout-current" class="readout-value mono">--</span>
+              <span id="readout-origin" class="readout-sub mono">Origin: --</span>
+            </div>
+            <div class="readout-cell">
+              <span class="readout-label mono">7D FORECAST (NAIVE)</span>
+              <span id="readout-h7" class="readout-value mono">--</span>
+              <span class="readout-sub mono">Seasonal-Naive baseline</span>
+            </div>
+            <div class="readout-cell">
+              <span class="readout-label mono">14D @CHAMPION</span>
+              <span id="readout-h14" class="readout-value mono">--</span>
+              <span class="readout-sub mono">MLflow @champion</span>
+            </div>
+            <div class="readout-cell">
+              <span class="readout-label mono">30D @CHAMPION</span>
+              <span id="readout-h30" class="readout-value mono">--</span>
+              <span id="readout-delta30" class="readout-sub mono">Delta: --</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 180-Day Hydrograph Panel -->
+        <section class="sheet hydrograph-panel anim-enter anim-d4" aria-label="180-day hydrograph">
+          <div class="panel-header hydro-header">
+            <div>
+              <span class="section-eyebrow mono">HYDROGRAPH &amp; BACKTEST</span>
+              <h3 class="panel-title">180-Day Observed Depth &amp; Forward Trajectory</h3>
+            </div>
+            <div class="trace-controls" role="group" aria-label="Hydrograph traces">
+              <label class="check-label mono">
+                <input type="checkbox" id="trace-lstm" checked />
+                <span>LSTM</span>
+              </label>
+              <label class="check-label mono">
+                <input type="checkbox" id="trace-lgbm" checked />
+                <span>LGBM-Delta</span>
+              </label>
+              <label class="check-label mono">
+                <input type="checkbox" id="trace-naive" checked />
+                <span>Seasonal-Naive</span>
+              </label>
+            </div>
+          </div>
+          <div id="hydrograph-chart" class="hydrograph-canvas"></div>
+        </section>
+
+        <!-- Stress Scenario Simulator -->
+        <section class="sheet simulator-panel anim-enter anim-d4" aria-label="Aquifer stress scenario simulator">
+          <div class="panel-header sim-header">
+            <div>
+              <span class="section-eyebrow mono">WHAT-IF STRESS SIMULATOR</span>
+              <h3 class="panel-title">Meteorological &amp; Extraction Shock Test</h3>
+            </div>
+            <div class="preset-bar" role="group" aria-label="Scenario presets">
+              <button type="button" class="preset-btn" data-preset="deficit">2026 Deficit (-30% Rain)</button>
+              <button type="button" class="preset-btn" data-preset="summer">Peak Summer (+25% ET0, +40% Pump)</button>
+              <button type="button" class="preset-btn" data-preset="monsoon">Strong Monsoon (+30% Rain)</button>
+              <button type="button" class="preset-btn preset-reset" data-preset="reset">Reset</button>
+            </div>
+          </div>
+
+          <div id="corrupted-sim-banner" class="sim-warning-banner hidden">
+            <strong>SENSOR QUARANTINED:</strong> Scenario inference is disabled for corrupted stations whose raw telemetry failed Pandera polarity gates.
+          </div>
+
+          <div class="sim-body">
+            <div class="slider-column">
+              <div class="slider-row">
+                <div class="slider-head">
+                  <label for="rain-slider">Rainfall Anomaly</label>
+                  <span id="rain-val" class="mono slider-readout">0%</span>
+                </div>
+                <input type="range" id="rain-slider" min="-50" max="50" step="5" value="0" />
+                <div class="slider-scale mono"><span>-50% Deficit</span><span>0%</span><span>+50% Surplus</span></div>
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-head">
+                  <label for="et0-slider">Evapotranspiration (ET0)</label>
+                  <span id="et0-val" class="mono slider-readout">0%</span>
+                </div>
+                <input type="range" id="et0-slider" min="-20" max="40" step="5" value="0" />
+                <div class="slider-scale mono"><span>-20%</span><span>0%</span><span>+40% Heatwave</span></div>
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-head">
+                  <label for="pump-slider">Urban Pumping Stress</label>
+                  <span id="pump-val" class="mono slider-readout">0%</span>
+                </div>
+                <input type="range" id="pump-slider" min="-30" max="60" step="5" value="0" />
+                <div class="slider-scale mono"><span>-30% Conservation</span><span>0%</span><span>+60% Peak Drawdown</span></div>
+              </div>
+            </div>
+
+            <div class="sim-results-column">
+              <table class="sim-table">
+                <thead>
+                  <tr>
+                    <th>Horizon</th>
+                    <th class="num">Baseline</th>
+                    <th class="num">Scenario</th>
+                    <th class="num">Shift</th>
+                  </tr>
+                </thead>
+                <tbody id="sim-table-body">
+                  <tr>
+                    <td colspan="4" class="empty-cell mono">Select an active station to simulate shocks.</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p id="lgbm-compare-note" class="sim-compare-note mono">--</p>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <!-- 5. Full-Width Seasonality-Aware Drift & Residual Audit -->
+    <section class="sheet drift-audit-panel anim-enter anim-d5" aria-label="Seasonality-aware drift and residual audit">
+      <div class="panel-header">
+        <div>
+          <span class="section-eyebrow mono">EVIDENTLY V0.7+ &amp; RESIDUAL AUDIT</span>
+          <h2 class="panel-title">Seasonality-Aware Drift &amp; Residual Audit</h2>
+        </div>
+        <div id="drift-windows-meta" class="drift-windows mono">Loading YoY calendar windows...</div>
+      </div>
+
+      <div class="drift-grid">
+        <!-- Left Column: Feature PSI / Wasserstein Bars -->
+        <div class="drift-col">
+          <div class="drift-col-header">
+            <h3 class="drift-subhead">Calendar-Matched Covariate PSI</h3>
+            <span class="psi-legend mono">Warn 0.20 &middot; Retrain 0.25</span>
+          </div>
+          <div id="psi-bars-list" class="psi-bars-list">
+            <div class="empty-cell mono">Loading covariate drift metrics...</div>
+          </div>
+        </div>
+
+        <!-- Right Column: Residual & Gate Verdict -->
+        <div class="drift-col">
+          <div class="drift-col-header">
+            <h3 class="drift-subhead">Realized Residual &amp; Gate Audit</h3>
+            <span id="res-window-span" class="psi-legend mono">Window: --</span>
+          </div>
+
+          <div class="residual-kpi-grid">
+            <div class="res-kpi-box">
+              <span class="res-kpi-label mono">ROLLING RMSE RATIO</span>
+              <span id="res-rmse-ratio" class="res-kpi-val mono">--</span>
+              <span class="res-kpi-cap mono">Gate ceiling: 1.25x</span>
+            </div>
+            <div class="res-kpi-box">
+              <span class="res-kpi-label mono">DIRECTIONAL BIAS</span>
+              <span id="res-bias-m" class="res-kpi-val mono">--</span>
+              <span class="res-kpi-cap mono">Gate ceiling: +1.00 m</span>
+            </div>
+            <div class="res-kpi-box">
+              <span class="res-kpi-label mono">PREDICTION WASSERSTEIN</span>
+              <span id="res-pred-wass" class="res-kpi-val mono">--</span>
+              <span class="res-kpi-cap mono">Distribution shift</span>
+            </div>
+          </div>
+
+          <div class="gate-verdict-box">
+            <div class="gate-verdict-title mono">AUTOMATED GATE VERDICT &amp; REASONS</div>
+            <ul id="drift-reasons-list" class="drift-reasons-list">
+              <li class="mono">Evaluating drift thresholds...</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Collapsible Full-Width Evidently v0.7+ HTML Report Drawer -->
+    <details class="sheet evidently-drawer anim-enter anim-d5" id="evidently-drawer">
+      <summary class="evidently-summary">
+        <div class="evidently-summary-left">
+          <span class="drawer-chevron mono" aria-hidden="true"></span>
+          <span class="evidently-summary-title">Inspect Raw Evidently v0.7+ Report (Full-Width)</span>
+        </div>
+        <a
+          href="/v1/drift/report"
+          target="_blank"
+          rel="noopener"
+          class="drawer-ext-link mono"
+          id="drift-open-tab-link"
+        >
+          Open in New Tab
+        </a>
+      </summary>
+      <div class="evidently-frame-wrap">
+        <iframe
+          src="/v1/drift/report"
+          title="Evidently v0.7+ Seasonality-Aware Drift Report"
+          loading="lazy"
+          class="evidently-iframe"
+        ></iframe>
+      </div>
+    </details>
+
+    <!-- 7. Footer -->
+    <footer class="workbench-footer">
+      <p id="footer-hydro-note" class="footer-note">
+        Station-level telemetry and forecasts only; no ward-level spatial interpolation applied.
+      </p>
+      <p class="footer-meta mono">
+        Plumbline MLOps Workbench &middot; CGWB / India-WRIS / Open-Meteo
+      </p>
+    </footer>
+  </div>
+</body>
+</html>

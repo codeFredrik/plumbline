@@ -1,0 +1,271 @@
+metadata:
+  source: "NWDP CGWB 6-hourly Karnataka Telemetry & Phase 0 Probe"
+  total_stations: 32
+  bangalore_urban_count: 17
+  bangalore_rural_count: 15
+  bangalore_urban_assessment_blocks:
+    - Bangalore North
+    - Bangalore South
+    - Bangalore East
+    - Bangalore City
+    - Yelahanka
+    - Anekal
+
+stations:
+  # --- Bangalore Urban (17 stations across 6 CGWB assessment blocks) ---
+  - station_id: "Adugodi_1"
+    district: "Bangalore Urban"
+    lat: 12.94
+    lon: 77.7
+    rl_msl: 876.0
+    assessment_block: "Bangalore City"
+    in_gres_status: "Over-Exploited"
+
+  - station_id: "Anekal_2"
+    district: "Bangalore Urban"
+    lat: 12.71
+    lon: 77.7
+    rl_msl: 933.0
+    assessment_block: "Anekal"
+    in_gres_status: "Over-Exploited"
+
+  - station_id: "Bang Uni Ars Ls_1"
+    district: "Bangalore Urban"
+    lat: 12.75
+    lon: 77.51
+    rl_msl: 727.0
+    assessment_block: "Bangalore South"
+    in_gres_status: "Over-Exploited"
+
+  - station_id: "Cubbon Park_1"
+    district: "Bangalore Urban"
+    lat: 12.97
+    lon: 77.59
+    rl_msl: 900.0
+    assessment_block: "Bangalore City"
+    in_gres_status: "Over-Exploited"
+
+  - station_id: "Dasanapura_1"
+    district: "Bangalore Urban"
+    lat: 13.08
+    lon: 77.44
+    rl_msl: 848.0
+    assessment_block: "Bangalore North"
+    in_gres_status: "Over-Exploited"
+
+  - station_id: "Hebbal2_2"
+    district: "Bangalore Urban"
+    lat: 13.04
+    lon: 77.57
+    rl_msl: 891.12
+    assessment_block: "Bangalore North"
+    in_gres_status: "Over-Exploited"
+
+  - station_id: "Hesaraghatta Pz"
+    district: "Bangalore Urban"
+    lat: 13.13
+    lon: 77.48
+    rl_msl: 851.0
+    assessment_block: "Yelahanka"
+    in_gres_status: "Over-Exploited"
+
+  - station_id: "Indian Institute Of Science_1"
+    district: "Bangalore Urban"
+    lat: 13.0275
+    lon: 77.5694
+    rl_msl: 951.0
+    assessment_block: "Bangalore North"
+    in_gres_status: "Over-Exploited"
+
+  - station_id: "Indiranagar_1"
+    district: "Bangalore Urban"
+    lat: 12.97
+    lon: 77.64
+    rl_msl: 930.0
+    assessment_block: "Bangalore East"
+    in_gres_status: "Over-Exploited"
+
+  - station_id: "Jayanagar_1"
+    district: "Bangalore Urban"
+    lat: 12.87
+    lon: 77.58
+    rl_msl: 925.0
+    assessment_block: "Bangalore South"
+    in_gres_status: "Over-Exploited"
+
+  - station_id: "Kannamangala_2"
+    district: "Bangalore Urban"
+    lat: 13.0326
+    lon: 77.7581
+    rl_msl: 915.0
+    assessment_block: "Bangalore East"
+    in_gres_status: "Over-Exploited"
+
+  - station_id: "Lalbagh Garden_1"
+    district: "Bangalore Urban"
+    lat: 12.95
+    lon: 77.59
+    rl_msl: 905.0
+    assessment_block: "Bangalore City"
+    in_gres_status: "Over-Exploited"
+
+  - station_id: "Nimhans_1"
+    district: "Bangalore Urban"
+    lat: 12.94
+    lon: 77.59
+    rl_msl: 910.0
+    assessment_block: "Bangalore City"
+    in_gres_status: "Over-Exploited"
+
+  - station_id: "Singasandra_1"
+    district: "Bangalore Urban"
+    lat: 12.87
+    lon: 77.65
+    rl_msl: 916.0
+    assessment_block: "Bangalore South"
+    in_gres_status: "Over-Exploited"
+
+  - station_id: "Thalaghattapurapz_1"
+    district: "Bangalore Urban"
+    lat: 12.8694
+    lon: 77.5389
+    rl_msl: 889.0
+    assessment_block: "Bangalore South"
+    in_gres_status: "Over-Exploited"
+
+  - station_id: "Varathur_1"
+    district: "Bangalore Urban"
+    lat: 12.93
+    lon: 77.74
+    rl_msl: 872.0
+    assessment_block: "Bangalore East"
+    in_gres_status: "Over-Exploited"
+
+  - station_id: "Yelahanka_2"
+    district: "Bangalore Urban"
+    lat: 13.11
+    lon: 77.6
+    rl_msl: 845.0
+    assessment_block: "Yelahanka"
+    in_gres_status: "Over-Exploited"
+
+  # --- Bangalore Rural & Ramanagara-split Taluks (15 stations) ---
+  - station_id: "Channenahalli_1"
+    district: "Bangalore Rural"
+    lat: 12.6667
+    lon: 77.25
+    rl_msl: 723.0
+    assessment_block: "Channapatna"
+    in_gres_status: "Semi-Critical"
+
+  - station_id: "Devanhalli_1"
+    district: "Bangalore Rural"
+    lat: 13.25
+    lon: 77.72
+    rl_msl: 906.0
+    assessment_block: "Devanahalli"
+    in_gres_status: "Over-Exploited"
+
+  - station_id: "Dodballapur1_1"
+    district: "Bangalore Rural"
+    lat: 13.3083
+    lon: 77.5417
+    rl_msl: 901.0
+    assessment_block: "Doddaballapura"
+    in_gres_status: "Over-Exploited"
+
+  - station_id: "Harohalli_2"
+    district: "Bangalore Rural"
+    lat: 12.68
+    lon: 77.47
+    rl_msl: 699.0
+    assessment_block: "Kanakapura"
+    in_gres_status: "Critical"
+
+  - station_id: "Horalagallu"
+    district: "Bangalore Rural"
+    lat: 12.48
+    lon: 77.399
+    rl_msl: 650.0
+    assessment_block: "Kanakapura"
+    in_gres_status: "Critical"
+
+  - station_id: "Hosakote_1"
+    district: "Bangalore Rural"
+    lat: 13.07
+    lon: 77.78
+    rl_msl: 868.0
+    assessment_block: "Hosakote"
+    in_gres_status: "Over-Exploited"
+
+  - station_id: "Jalamangala_1"
+    district: "Bangalore Rural"
+    lat: 12.8167
+    lon: 77.2208
+    rl_msl: 820.0
+    assessment_block: "Ramanagara"
+    in_gres_status: "Critical"
+
+  - station_id: "Kanakapura_1"
+    district: "Bangalore Rural"
+    lat: 12.5583
+    lon: 77.425
+    rl_msl: 629.0
+    assessment_block: "Kanakapura"
+    in_gres_status: "Critical"
+
+  - station_id: "Kanasvadi_1"
+    district: "Bangalore Rural"
+    lat: 13.1875
+    lon: 77.4708
+    rl_msl: 874.0
+    assessment_block: "Doddaballapura"
+    in_gres_status: "Over-Exploited"
+
+  - station_id: "Kuduru Pz_1"
+    district: "Bangalore Rural"
+    lat: 13.1083
+    lon: 77.1625
+    rl_msl: 821.0
+    assessment_block: "Magadi"
+    in_gres_status: "Critical"
+
+  - station_id: "Madhure_3"
+    district: "Bangalore Rural"
+    lat: 13.1947
+    lon: 77.4556
+    rl_msl: 850.0
+    assessment_block: "Doddaballapura"
+    in_gres_status: "Over-Exploited"
+
+  - station_id: "Magadi1_1"
+    district: "Bangalore Rural"
+    lat: 12.9583
+    lon: 77.2333
+    rl_msl: 864.0
+    assessment_block: "Magadi"
+    in_gres_status: "Critical"
+
+  - station_id: "Solur_1"
+    district: "Bangalore Rural"
+    lat: 13.0667
+    lon: 77.25
+    rl_msl: 903.0
+    assessment_block: "Magadi"
+    in_gres_status: "Critical"
+
+  - station_id: "Tippasandra"
+    district: "Bangalore Rural"
+    lat: 13.04
+    lon: 77.13
+    rl_msl: 650.0
+    assessment_block: "Magadi"
+    in_gres_status: "Critical"
+
+  - station_id: "Yentiganahalli_1"
+    district: "Bangalore Rural"
+    lat: 13.0625
+    lon: 77.3458
+    rl_msl: 851.0
+    assessment_block: "Nelamangala"
+    in_gres_status: "Over-Exploited"

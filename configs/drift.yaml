@@ -1,0 +1,14 @@
+# AquiferOps-BLR Phase 3 Drift & Retrain Decision Configuration
+window_days: 30
+psi_warning: 0.20
+psi_retrain: 0.25
+rmse_ratio_retrain: 1.25
+directional_bias_retrain_m: 1.0  # positive bias = y_true - y_pred > +1.0 m (under-predicting drawdown)
+prediction_column: pred_depth_14m
+prediction_wasserstein_warning: 0.50
+
+monitored_features:
+  - precip_sum_30
+  - et0_sum_30
+  - daily_range_m
+  - soil_moisture_14

@@ -1,0 +1,16 @@
+stations:
+  - station_id: Adugodi_1
+    district: Bangalore Urban
+    assessment_block: Bangalore South
+  - station_id: Hebbal2_2
+    district: Bangalore Urban
+    assessment_block: Bangalore North
+  - station_id: Indiranagar_1
+    district: Bangalore Urban
+    assessment_block: Bangalore East
+  - station_id: Jayanagar_1
+    district: Bangalore Urban
+    assessment_block: Bangalore South
+  - station_id: Devanhalli_1
+    district: Bangalore Rural
+    assessment_block: Devanahalli

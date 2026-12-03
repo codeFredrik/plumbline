@@ -1,0 +1,7 @@
+Station,District,Block,Latitude,Longitude,RL_MSL,Data Acquisition Time,Groundwater Level Telemetry 6 Hourly (meter)
+Adugodi_1,Bangalore Urban,Bangalore South,12.94,77.70,890.0,2026-11-25 00:00:00,-12.50
+Adugodi_1,Bangalore Urban,Bangalore South,12.94,77.70,890.0,2026-11-25 06:00:00,-12.60
+Adugodi_1,Bangalore Urban,Bangalore South,12.94,77.70,890.0,2026-11-25 12:00:00,1.00
+Kannamangala_2,Bangalore Urban,Bangalore East,13.02,77.76,885.0,2026-11-25 00:00:00,1.00
+Kannamangala_2,Bangalore Urban,Bangalore East,13.02,77.76,885.0,2026-11-25 06:00:00,2.50
+Kannamangala_2,Bangalore Urban,Bangalore East,13.02,77.76,885.0,2026-11-25 12:00:00,-8.40

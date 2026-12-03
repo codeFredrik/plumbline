@@ -1,0 +1,75 @@
+name: Weekly Drift Monitor and Conditional CT
+
+on:
+  schedule:
+    # 03:00 UTC every Sunday
+    - cron: "0 3 * * 0"
+  workflow_dispatch:
+    inputs:
+      force_retrain:
+        description: "Force retraining even if drift/circuit-breaker gate is false"
+        required: false
+        type: boolean
+        default: false
+
+jobs:
+  drift-and-ct:
+    runs-on: ubuntu-latest
+    env:
+      DAGSHUB_USER: ${{ secrets.DAGSHUB_USER }}
+      DAGSHUB_TOKEN: ${{ secrets.DAGSHUB_TOKEN }}
+      DAGSHUB_REPO: ${{ secrets.DAGSHUB_REPO }}
+      MLFLOW_TRACKING_URI: ${{ secrets.MLFLOW_TRACKING_URI }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install locked dependencies
+        run: uv sync --locked
+
+      - name: Run Prefect Drift Monitor Flow
+        run: uv run python -m aquifer_ops.flows.prefect_drift
+
+      - name: Evaluate Retrain Gate Output
+        id: gate
+        run: |
+          SHOULD_RETRAIN=$(uv run python -c "import json; d = json.load(open('reports/latest_drift.json')); print('true' if d.get('should_retrain') else 'false')")
+          echo "should_retrain=${SHOULD_RETRAIN}" >> "$GITHUB_OUTPUT"
+          echo "Drift gate should_retrain=${SHOULD_RETRAIN}"
+
+      - name: Conditional Continuous Training & MLflow Promotion
+        if: steps.gate.outputs.should_retrain == 'true' || inputs.force_retrain == true
+        run: |
+          if [ "${{ inputs.force_retrain }}" = "true" ]; then
+            uv run python -m aquifer_ops.flows.prefect_train_promote --force
+          else
+            uv run python -m aquifer_ops.flows.prefect_train_promote
+          fi
+
+      - name: Trigger Hugging Face Space Rebuild (if configured)
+        if: ${{ secrets.HF_TOKEN != '' }}
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_SPACE_ID: ${{ secrets.HF_SPACE_ID }}
+        run: |
+          if [ -n "${HF_SPACE_ID}" ]; then
+            curl -sf -X POST "https://huggingface.co/api/spaces/${HF_SPACE_ID}/restart" \
+              -H "Authorization: Bearer ${HF_TOKEN}"
+          fi
+
+      - name: Upload Drift and Retrain Artifacts
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: weekly-drift-reports
+          path: |
+            reports/latest_drift.json
+            reports/latest_drift.html
+            reports/phase2_backtest.json
+            reports/latest_forecasts.json

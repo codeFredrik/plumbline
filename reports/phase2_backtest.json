@@ -1,0 +1,2099 @@
+{
+  "generated_at_utc": "2026-11-27T15:23:47.498726+00:00",
+  "folds": [
+    {
+      "fold_id": "fold_1_pre_monsoon",
+      "regime": "Pre-Monsoon Peak",
+      "cutoff_date": "2025-03-15",
+      "eval_days": 60
+    },
+    {
+      "fold_id": "fold_2_sw_monsoon",
+      "regime": "SW Monsoon Onset",
+      "cutoff_date": "2025-06-15",
+      "eval_days": 60
+    },
+    {
+      "fold_id": "fold_3_ne_monsoon",
+      "regime": "NE Monsoon Recharge",
+      "cutoff_date": "2025-10-01",
+      "eval_days": 60
+    },
+    {
+      "fold_id": "fold_4_post_monsoon",
+      "regime": "Post-Monsoon Recession",
+      "cutoff_date": "2026-01-15",
+      "eval_days": 60
+    }
+  ],
+  "cohort_metrics": {
+    "lgbm_delta": {
+      "bengaluru_urban": {
+        "h7": {
+          "n_obs": 2786,
+          "rmse": 1.2127,
+          "mae": 0.4924,
+          "nse": 0.9884
+        },
+        "h14": {
+          "n_obs": 2614,
+          "rmse": 1.6804,
+          "mae": 0.7353,
+          "nse": 0.9779
+        },
+        "h30": {
+          "n_obs": 2476,
+          "rmse": 2.9006,
+          "mae": 1.2394,
+          "nse": 0.934
+        }
+      },
+      "bengaluru": {
+        "h7": {
+          "n_obs": 5069,
+          "rmse": 1.5833,
+          "mae": 0.665,
+          "nse": 0.9798
+        },
+        "h14": {
+          "n_obs": 4773,
+          "rmse": 2.074,
+          "mae": 0.9419,
+          "nse": 0.9648
+        },
+        "h30": {
+          "n_obs": 4567,
+          "rmse": 3.0602,
+          "mae": 1.4546,
+          "nse": 0.9207
+        }
+      },
+      "karnataka": {
+        "h7": {
+          "n_obs": 53480,
+          "rmse": 1.3884,
+          "mae": 0.5239,
+          "nse": 0.9843
+        },
+        "h14": {
+          "n_obs": 49609,
+          "rmse": 2.0373,
+          "mae": 0.8144,
+          "nse": 0.9656
+        },
+        "h30": {
+          "n_obs": 48073,
+          "rmse": 2.8774,
+          "mae": 1.2001,
+          "nse": 0.9321
+        }
+      }
+    },
+    "lstm_torch": {
+      "bengaluru_urban": {
+        "h7": {
+          "n_obs": 2786,
+          "rmse": 1.1187,
+          "mae": 0.4191,
+          "nse": 0.9901
+        },
+        "h14": {
+          "n_obs": 2614,
+          "rmse": 1.4535,
+          "mae": 0.5947,
+          "nse": 0.9834
+        },
+        "h30": {
+          "n_obs": 2476,
+          "rmse": 2.6157,
+          "mae": 1.0563,
+          "nse": 0.9464
+        }
+      },
+      "bengaluru": {
+        "h7": {
+          "n_obs": 5069,
+          "rmse": 1.5659,
+          "mae": 0.6295,
+          "nse": 0.9802
+        },
+        "h14": {
+          "n_obs": 4773,
+          "rmse": 1.9865,
+          "mae": 0.8617,
+          "nse": 0.9677
+        },
+        "h30": {
+          "n_obs": 4567,
+          "rmse": 2.9913,
+          "mae": 1.3784,
+          "nse": 0.9242
+        }
+      },
+      "karnataka": {
+        "h7": {
+          "n_obs": 53480,
+          "rmse": 1.3854,
+          "mae": 0.5016,
+          "nse": 0.9844
+        },
+        "h14": {
+          "n_obs": 49609,
+          "rmse": 1.9884,
+          "mae": 0.768,
+          "nse": 0.9673
+        },
+        "h30": {
+          "n_obs": 48073,
+          "rmse": 2.9895,
+          "mae": 1.2339,
+          "nse": 0.9267
+        }
+      }
+    },
+    "seasonal_naive": {
+      "bengaluru_urban": {
+        "h7": {
+          "n_obs": 2786,
+          "rmse": 1.1381,
+          "mae": 0.4121,
+          "nse": 0.9898
+        },
+        "h14": {
+          "n_obs": 2614,
+          "rmse": 1.4929,
+          "mae": 0.6133,
+          "nse": 0.9825
+        },
+        "h30": {
+          "n_obs": 2476,
+          "rmse": 2.8004,
+          "mae": 1.1427,
+          "nse": 0.9385
+        }
+      },
+      "bengaluru": {
+        "h7": {
+          "n_obs": 5069,
+          "rmse": 1.6381,
+          "mae": 0.6484,
+          "nse": 0.9783
+        },
+        "h14": {
+          "n_obs": 4773,
+          "rmse": 2.1267,
+          "mae": 0.9209,
+          "nse": 0.963
+        },
+        "h30": {
+          "n_obs": 4567,
+          "rmse": 3.5213,
+          "mae": 1.5964,
+          "nse": 0.8949
+        }
+      },
+      "karnataka": {
+        "h7": {
+          "n_obs": 53480,
+          "rmse": 1.4836,
+          "mae": 0.5469,
+          "nse": 0.9821
+        },
+        "h14": {
+          "n_obs": 49609,
+          "rmse": 2.1659,
+          "mae": 0.8607,
+          "nse": 0.9612
+        },
+        "h30": {
+          "n_obs": 48073,
+          "rmse": 3.3911,
+          "mae": 1.4706,
+          "nse": 0.9057
+        }
+      }
+    }
+  },
+  "fold_metrics": [
+    {
+      "fold_id": "fold_1_pre_monsoon",
+      "regime": "Pre-Monsoon Peak",
+      "cutoff_date": "2025-03-15",
+      "model": "seasonal_naive",
+      "bengaluru": {
+        "h7": {
+          "n_obs": 1396,
+          "rmse": 2.073,
+          "mae": 0.827,
+          "nse": 0.9707
+        },
+        "h14": {
+          "n_obs": 1327,
+          "rmse": 2.4852,
+          "mae": 1.0491,
+          "nse": 0.9572
+        },
+        "h30": {
+          "n_obs": 1299,
+          "rmse": 4.1717,
+          "mae": 1.9573,
+          "nse": 0.8699
+        }
+      }
+    },
+    {
+      "fold_id": "fold_1_pre_monsoon",
+      "regime": "Pre-Monsoon Peak",
+      "cutoff_date": "2025-03-15",
+      "model": "lgbm_delta",
+      "bengaluru": {
+        "h7": {
+          "n_obs": 1396,
+          "rmse": 1.7884,
+          "mae": 0.7254,
+          "nse": 0.9782
+        },
+        "h14": {
+          "n_obs": 1327,
+          "rmse": 1.9903,
+          "mae": 0.8655,
+          "nse": 0.9726
+        },
+        "h30": {
+          "n_obs": 1299,
+          "rmse": 3.143,
+          "mae": 1.5592,
+          "nse": 0.9261
+        }
+      }
+    },
+    {
+      "fold_id": "fold_1_pre_monsoon",
+      "regime": "Pre-Monsoon Peak",
+      "cutoff_date": "2025-03-15",
+      "model": "lstm_torch",
+      "bengaluru": {
+        "h7": {
+          "n_obs": 1396,
+          "rmse": 1.9439,
+          "mae": 0.7818,
+          "nse": 0.9742
+        },
+        "h14": {
+          "n_obs": 1327,
+          "rmse": 2.2691,
+          "mae": 0.9558,
+          "nse": 0.9644
+        },
+        "h30": {
+          "n_obs": 1299,
+          "rmse": 3.3726,
+          "mae": 1.5908,
+          "nse": 0.915
+        }
+      }
+    },
+    {
+      "fold_id": "fold_2_sw_monsoon",
+      "regime": "SW Monsoon Onset",
+      "cutoff_date": "2025-06-15",
+      "model": "seasonal_naive",
+      "bengaluru": {
+        "h7": {
+          "n_obs": 1145,
+          "rmse": 1.7246,
+          "mae": 0.6326,
+          "nse": 0.9768
+        },
+        "h14": {
+          "n_obs": 1131,
+          "rmse": 2.4976,
+          "mae": 1.0408,
+          "nse": 0.9498
+        },
+        "h30": {
+          "n_obs": 1067,
+          "rmse": 4.2816,
+          "mae": 1.8087,
+          "nse": 0.8289
+        }
+      }
+    },
+    {
+      "fold_id": "fold_2_sw_monsoon",
+      "regime": "SW Monsoon Onset",
+      "cutoff_date": "2025-06-15",
+      "model": "lgbm_delta",
+      "bengaluru": {
+        "h7": {
+          "n_obs": 1145,
+          "rmse": 1.9263,
+          "mae": 0.7646,
+          "nse": 0.971
+        },
+        "h14": {
+          "n_obs": 1131,
+          "rmse": 2.7812,
+          "mae": 1.2432,
+          "nse": 0.9378
+        },
+        "h30": {
+          "n_obs": 1067,
+          "rmse": 4.1637,
+          "mae": 1.8741,
+          "nse": 0.8382
+        }
+      }
+    },
+    {
+      "fold_id": "fold_2_sw_monsoon",
+      "regime": "SW Monsoon Onset",
+      "cutoff_date": "2025-06-15",
+      "model": "lstm_torch",
+      "bengaluru": {
+        "h7": {
+          "n_obs": 1145,
+          "rmse": 1.6792,
+          "mae": 0.6512,
+          "nse": 0.978
+        },
+        "h14": {
+          "n_obs": 1131,
+          "rmse": 2.3208,
+          "mae": 1.004,
+          "nse": 0.9567
+        },
+        "h30": {
+          "n_obs": 1067,
+          "rmse": 3.7403,
+          "mae": 1.6394,
+          "nse": 0.8694
+        }
+      }
+    },
+    {
+      "fold_id": "fold_3_ne_monsoon",
+      "regime": "NE Monsoon Recharge",
+      "cutoff_date": "2025-10-01",
+      "model": "seasonal_naive",
+      "bengaluru": {
+        "h7": {
+          "n_obs": 1434,
+          "rmse": 1.3073,
+          "mae": 0.5609,
+          "nse": 0.9793
+        },
+        "h14": {
+          "n_obs": 1414,
+          "rmse": 1.7786,
+          "mae": 0.8458,
+          "nse": 0.9612
+        },
+        "h30": {
+          "n_obs": 1362,
+          "rmse": 2.7715,
+          "mae": 1.4093,
+          "nse": 0.9136
+        }
+      }
+    },
+    {
+      "fold_id": "fold_3_ne_monsoon",
+      "regime": "NE Monsoon Recharge",
+      "cutoff_date": "2025-10-01",
+      "model": "lgbm_delta",
+      "bengaluru": {
+        "h7": {
+          "n_obs": 1434,
+          "rmse": 1.2771,
+          "mae": 0.6206,
+          "nse": 0.9802
+        },
+        "h14": {
+          "n_obs": 1414,
+          "rmse": 1.7998,
+          "mae": 0.9278,
+          "nse": 0.9603
+        },
+        "h30": {
+          "n_obs": 1362,
+          "rmse": 2.5004,
+          "mae": 1.3682,
+          "nse": 0.9297
+        }
+      }
+    },
+    {
+      "fold_id": "fold_3_ne_monsoon",
+      "regime": "NE Monsoon Recharge",
+      "cutoff_date": "2025-10-01",
+      "model": "lstm_torch",
+      "bengaluru": {
+        "h7": {
+          "n_obs": 1434,
+          "rmse": 1.2463,
+          "mae": 0.5514,
+          "nse": 0.9811
+        },
+        "h14": {
+          "n_obs": 1414,
+          "rmse": 1.6421,
+          "mae": 0.7722,
+          "nse": 0.967
+        },
+        "h30": {
+          "n_obs": 1362,
+          "rmse": 2.4261,
+          "mae": 1.2344,
+          "nse": 0.9338
+        }
+      }
+    },
+    {
+      "fold_id": "fold_4_post_monsoon",
+      "regime": "Post-Monsoon Recession",
+      "cutoff_date": "2026-01-15",
+      "model": "seasonal_naive",
+      "bengaluru": {
+        "h7": {
+          "n_obs": 1094,
+          "rmse": 1.2634,
+          "mae": 0.5518,
+          "nse": 0.9866
+        },
+        "h14": {
+          "n_obs": 901,
+          "rmse": 1.4381,
+          "mae": 0.6993,
+          "nse": 0.9828
+        },
+        "h30": {
+          "n_obs": 839,
+          "rmse": 2.1836,
+          "mae": 1.0711,
+          "nse": 0.9631
+        }
+      }
+    },
+    {
+      "fold_id": "fold_4_post_monsoon",
+      "regime": "Post-Monsoon Recession",
+      "cutoff_date": "2026-01-15",
+      "model": "lgbm_delta",
+      "bengaluru": {
+        "h7": {
+          "n_obs": 1094,
+          "rmse": 1.23,
+          "mae": 0.5419,
+          "nse": 0.9873
+        },
+        "h14": {
+          "n_obs": 901,
+          "rmse": 1.4695,
+          "mae": 0.6984,
+          "nse": 0.9821
+        },
+        "h30": {
+          "n_obs": 839,
+          "rmse": 1.8669,
+          "mae": 0.8995,
+          "nse": 0.9731
+        }
+      }
+    },
+    {
+      "fold_id": "fold_4_post_monsoon",
+      "regime": "Post-Monsoon Recession",
+      "cutoff_date": "2026-01-15",
+      "model": "lstm_torch",
+      "bengaluru": {
+        "h7": {
+          "n_obs": 1094,
+          "rmse": 1.2462,
+          "mae": 0.5149,
+          "nse": 0.9869
+        },
+        "h14": {
+          "n_obs": 901,
+          "rmse": 1.5259,
+          "mae": 0.6851,
+          "nse": 0.9807
+        },
+        "h30": {
+          "n_obs": 839,
+          "rmse": 1.9366,
+          "mae": 0.9517,
+          "nse": 0.971
+        }
+      }
+    }
+  ],
+  "bengaluru_urban_stations": {
+    "lgbm_delta": [
+      {
+        "station_id": "Cubbon Park_1",
+        "block": "Bangalore City",
+        "overall": {
+          "n_obs": 517,
+          "rmse": 6.1939,
+          "mae": 3.4526,
+          "nse": 0.7874
+        },
+        "by_horizon": {
+          "h7": {
+            "n_obs": 177,
+            "rmse": 3.5685,
+            "mae": 2.0064,
+            "nse": 0.9281
+          },
+          "h14": {
+            "n_obs": 169,
+            "rmse": 5.0177,
+            "mae": 3.0444,
+            "nse": 0.8615
+          },
+          "h30": {
+            "n_obs": 171,
+            "rmse": 8.8275,
+            "mae": 5.353,
+            "nse": 0.5686
+          }
+        }
+      },
+      {
+        "station_id": "Hebbal2_2",
+        "block": "Bangalore North",
+        "overall": {
+          "n_obs": 502,
+          "rmse": 3.6944,
+          "mae": 2.6107,
+          "nse": 0.9158
+        },
+        "by_horizon": {
+          "h7": {
+            "n_obs": 175,
+            "rmse": 1.8317,
+            "mae": 1.4084,
+            "nse": 0.98
+          },
+          "h14": {
+            "n_obs": 165,
+            "rmse": 2.8898,
+            "mae": 2.2267,
+            "nse": 0.9511
+          },
+          "h30": {
+            "n_obs": 162,
+            "rmse": 5.4921,
+            "mae": 4.3004,
+            "nse": 0.7944
+          }
+        }
+      },
+      {
+        "station_id": "Nimhans_1",
+        "block": "Bangalore City",
+        "overall": {
+          "n_obs": 520,
+          "rmse": 2.1375,
+          "mae": 1.4535,
+          "nse": -0.1276
+        },
+        "by_horizon": {
+          "h7": {
+            "n_obs": 184,
+            "rmse": 2.0445,
+            "mae": 1.3412,
+            "nse": -0.0029
+          },
+          "h14": {
+            "n_obs": 171,
+            "rmse": 2.0725,
+            "mae": 1.3937,
+            "nse": -0.1692
+          },
+          "h30": {
+            "n_obs": 165,
+            "rmse": 2.2993,
+            "mae": 1.6406,
+            "nse": -0.2304
+          }
+        }
+      },
+      {
+        "station_id": "Singasandra_1",
+        "block": "Bangalore South",
+        "overall": {
+          "n_obs": 401,
+          "rmse": 2.0698,
+          "mae": 1.6138,
+          "nse": 0.8285
+        },
+        "by_horizon": {
+          "h7": {
+            "n_obs": 156,
+            "rmse": 1.3276,
+            "mae": 0.9656,
+            "nse": 0.933
+          },
+          "h14": {
+            "n_obs": 140,
+            "rmse": 2.1097,
+            "mae": 1.7754,
+            "nse": 0.834
+          },
+          "h30": {
+            "n_obs": 105,
+            "rmse": 2.7944,
+            "mae": 2.3613,
+            "nse": 0.618
+          }
+        }
+      },
+      {
+        "station_id": "Yelahanka_2",
+        "block": "Yelahanka",
+        "overall": {
+          "n_obs": 378,
+          "rmse": 0.8102,
+          "mae": 0.5784,
+          "nse": 0.2143
+        },
+        "by_horizon": {
+          "h7": {
+            "n_obs": 137,
+            "rmse": 0.6731,
+            "mae": 0.4683,
+            "nse": 0.4292
+          },
+          "h14": {
+            "n_obs": 126,
+            "rmse": 0.7429,
+            "mae": 0.5428,
+            "nse": 0.3141
+          },
+          "h30": {
+            "n_obs": 115,
+            "rmse": 1.0065,
+            "mae": 0.7486,
+            "nse": -0.1046
+          }
+        }
+      },
+      {
+        "station_id": "Lalbagh Garden_1",
+        "block": "Bangalore City",
+        "overall": {
+          "n_obs": 527,
+          "rmse": 0.807,
+          "mae": 0.4908,
+          "nse": 0.6984
+        },
+        "by_horizon": {
+          "h7": {
+            "n_obs": 185,
+            "rmse": 0.5172,
+            "mae": 0.248,
+            "nse": 0.8854
+          },
+          "h14": {
+            "n_obs": 173,
+            "rmse": 0.7141,
+            "mae": 0.4205,
+            "nse": 0.7647
+          },
+          "h30": {
+            "n_obs": 169,
+            "rmse": 1.1026,
+            "mae": 0.8285,
+            "nse": 0.3795
+          }
+        }
+      },
+      {
+        "station_id": "Indian Institute Of Science_1",
+        "block": "Bangalore North",
+        "overall": {
+          "n_obs": 450,
+          "rmse": 0.77,
+          "mae": 0.6556,
+          "nse": 0.8515
+        },
+        "by_horizon": {
+          "h7": {
+            "n_obs": 159,
+            "rmse": 0.2942,
+            "mae": 0.2746,
+            "nse": 0.9808
+          },
+          "h14": {
+            "n_obs": 150,
+            "rmse": 0.6238,
+            "mae": 0.6014,
+            "nse": 0.9015
+          },
+          "h30": {
+            "n_obs": 141,
+            "rmse": 1.175,
+            "mae": 1.1428,
+            "nse": 0.5971
+          }
+        }
+      },
+      {
+        "station_id": "Indiranagar_1",
+        "block": "Bangalore East",
+        "overall": {
+          "n_obs": 508,
+          "rmse": 0.6845,
+          "mae": 0.4891,
+          "nse": 0.5974
+        },
+        "by_horizon": {
+          "h7": {
+            "n_obs": 183,
+            "rmse": 0.3786,
+            "mae": 0.2649,
+            "nse": 0.8874
+          },
+          "h14": {
+            "n_obs": 172,
+            "rmse": 0.6315,
+            "mae": 0.4514,
+            "nse": 0.6841
+          },
+          "h30": {
+            "n_obs": 153,
+            "rmse": 0.9675,
+            "mae": 0.7996,
+            "nse": -0.0225
+          }
+        }
+      },
+      {
+        "station_id": "Dasanapura_1",
+        "block": "Bangalore North",
+        "overall": {
+          "n_obs": 472,
+          "rmse": 0.649,
+          "mae": 0.5108,
+          "nse": 0.9197
+        },
+        "by_horizon": {
+          "h7": {
+            "n_obs": 159,
+            "rmse": 0.5217,
+            "mae": 0.4272,
+            "nse": 0.9498
+          },
+          "h14": {
+            "n_obs": 154,
+            "rmse": 0.6239,
+            "mae": 0.4954,
+            "nse": 0.9261
+          },
+          "h30": {
+            "n_obs": 159,
+            "rmse": 0.7754,
+            "mae": 0.6092,
+            "nse": 0.8787
+          }
+        }
+      },
+      {
+        "station_id": "Adugodi_1",
+        "block": "Bangalore City",
+        "overall": {
+          "n_obs": 528,
+          "rmse": 0.3784,
+          "mae": 0.2268,
+          "nse": 0.532
+        },
+        "by_horizon": {
+          "h7": {
+            "n_obs": 183,
+            "rmse": 0.1782,
+            "mae": 0.1134,
+            "nse": 0.9021
+          },
+          "h14": {
+            "n_obs": 174,
+            "rmse": 0.3283,
+            "mae": 0.2032,
+            "nse": 0.6417
+          },
+          "h30": {
+            "n_obs": 171,
+            "rmse": 0.5463,
+            "mae": 0.3723,
+            "nse": -0.0251
+          }
+        }
+      },
+      {
+        "station_id": "Bang Uni Ars Ls_1",
+        "block": "Bangalore South",
+        "overall": {
+          "n_obs": 509,
+          "rmse": 0.3296,
+          "mae": 0.2147,
+          "nse": 0.9104
+        },
+        "by_horizon": {
+          "h7": {
+            "n_obs": 178,
+            "rmse": 0.1218,
+            "mae": 0.0924,
+            "nse": 0.9851
+          },
+          "h14": {
+            "n_obs": 169,
+            "rmse": 0.2005,
+            "mae": 0.1569,
+            "nse": 0.9645
+          },
+          "h30": {
+            "n_obs": 162,
+            "rmse": 0.5321,
+            "mae": 0.4093,
+            "nse": 0.813
+          }
+        }
+      },
+      {
+        "station_id": "Thalaghattapurapz_1",
+        "block": "Bangalore South",
+        "overall": {
+          "n_obs": 525,
+          "rmse": 0.2495,
+          "mae": 0.191,
+          "nse": 0.9579
+        },
+        "by_horizon": {
+          "h7": {
+            "n_obs": 183,
+            "rmse": 0.157,
+            "mae": 0.1182,
+            "nse": 0.9847
+          },
+          "h14": {
+            "n_obs": 172,
+            "rmse": 0.2048,
+            "mae": 0.1709,
+            "nse": 0.9728
+          },
+          "h30": {
+            "n_obs": 170,
+            "rmse": 0.351,
+            "mae": 0.2898,
+            "nse": 0.9032
+          }
+        }
+      },
+      {
+        "station_id": "Varathur_1",
+        "block": "Bangalore East",
+        "overall": {
+          "n_obs": 476,
+          "rmse": 0.2218,
+          "mae": 0.1544,
+          "nse": -0.0265
+        },
+        "by_horizon": {
+          "h7": {
+            "n_obs": 182,
+            "rmse": 0.0769,
+            "mae": 0.0637,
+            "nse": 0.8653
+          },
+          "h14": {
+            "n_obs": 164,
+            "rmse": 0.1727,
+            "mae": 0.1391,
+            "nse": 0.3664
+          },
+          "h30": {
+            "n_obs": 130,
+            "rmse": 0.3664,
+            "mae": 0.3008,
+            "nse": -1.4633
+          }
+        }
+      },
+      {
+        "station_id": "Anekal_2",
+        "block": "Anekal",
+        "overall": {
+          "n_obs": 518,
+          "rmse": 0.2055,
+          "mae": 0.1613,
+          "nse": 0.9261
+        },
+        "by_horizon": {
+          "h7": {
+            "n_obs": 180,
+            "rmse": 0.0859,
+            "mae": 0.0722,
+            "nse": 0.9845
+          },
+          "h14": {
+            "n_obs": 171,
+            "rmse": 0.1474,
+            "mae": 0.1332,
+            "nse": 0.9608
+          },
+          "h30": {
+            "n_obs": 167,
+            "rmse": 0.3175,
+            "mae": 0.2863,
+            "nse": 0.8518
+          }
+        }
+      },
+      {
+        "station_id": "Jayanagar_1",
+        "block": "Bangalore South",
+        "overall": {
+          "n_obs": 522,
+          "rmse": 0.1921,
+          "mae": 0.1272,
+          "nse": 0.9705
+        },
+        "by_horizon": {
+          "h7": {
+            "n_obs": 182,
+            "rmse": 0.0806,
+            "mae": 0.0566,
+            "nse": 0.9948
+          },
+          "h14": {
+            "n_obs": 172,
+            "rmse": 0.1356,
+            "mae": 0.0975,
+            "nse": 0.9859
+          },
+          "h30": {
+            "n_obs": 168,
+            "rmse": 0.2979,
+            "mae": 0.2342,
+            "nse": 0.9253
+          }
+        }
+      },
+      {
+        "station_id": "Hesaraghatta Pz",
+        "block": "Yelahanka",
+        "overall": {
+          "n_obs": 523,
+          "rmse": 0.1281,
+          "mae": 0.0944,
+          "nse": 0.9535
+        },
+        "by_horizon": {
+          "h7": {
+            "n_obs": 183,
+            "rmse": 0.064,
+            "mae": 0.0493,
+            "nse": 0.9876
+          },
+          "h14": {
+            "n_obs": 172,
+            "rmse": 0.0998,
+            "mae": 0.083,
+            "nse": 0.9722
+          },
+          "h30": {
+            "n_obs": 168,
+            "rmse": 0.1908,
+            "mae": 0.1551,
+            "nse": 0.9021
+          }
+        }
+      }
+    ],
+    "lstm_torch": [
+      {
+        "station_id": "Cubbon Park_1",
+        "block": "Bangalore City",
+        "overall": {
+          "n_obs": 517,
+          "rmse": 5.2392,
+          "mae": 2.3384,
+          "nse": 0.8479
+        },
+        "by_horizon": {
+          "h7": {
+            "n_obs": 177,
+            "rmse": 2.9383,
+            "mae": 1.2877,
+            "nse": 0.9513
+          },
+          "h14": {
+            "n_obs": 169,
+            "rmse": 3.9436,
+            "mae": 1.9021,
+            "nse": 0.9145
+          },
+          "h30": {
+            "n_obs": 171,
+            "rmse": 7.6605,
+            "mae": 3.8572,
+            "nse": 0.6751
+          }
+        }
+      },
+      {
+        "station_id": "Hebbal2_2",
+        "block": "Bangalore North",
+        "overall": {
+          "n_obs": 502,
+          "rmse": 3.5606,
+          "mae": 2.4823,
+          "nse": 0.9218
+        },
+        "by_horizon": {
+          "h7": {
+            "n_obs": 175,
+            "rmse": 1.8682,
+            "mae": 1.4269,
+            "nse": 0.9792
+          },
+          "h14": {
+            "n_obs": 165,
+            "rmse": 2.7159,
+            "mae": 1.9984,
+            "nse": 0.9568
+          },
+          "h30": {
+            "n_obs": 162,
+            "rmse": 5.2918,
+            "mae": 4.1154,
+            "nse": 0.8091
+          }
+        }
+      },
+      {
+        "station_id": "Nimhans_1",
+        "block": "Bangalore City",
+        "overall": {
+          "n_obs": 520,
+          "rmse": 2.5916,
+          "mae": 1.5305,
+          "nse": -0.6575
+        },
+        "by_horizon": {
+          "h7": {
+            "n_obs": 184,
+            "rmse": 2.4448,
+            "mae": 1.3927,
+            "nse": -0.4341
+          },
+          "h14": {
+            "n_obs": 171,
+            "rmse": 2.6364,
+            "mae": 1.5409,
+            "nse": -0.892
+          },
+          "h30": {
+            "n_obs": 165,
+            "rmse": 2.7015,
+            "mae": 1.6733,
+            "nse": -0.6984
+          }
+        }
+      },
+      {
+        "station_id": "Singasandra_1",
+        "block": "Bangalore South",
+        "overall": {
+          "n_obs": 401,
+          "rmse": 1.0421,
+          "mae": 0.702,
+          "nse": 0.9565
+        },
+        "by_horizon": {
+          "h7": {
+            "n_obs": 156,
+            "rmse": 0.4555,
+            "mae": 0.3416,
+            "nse": 0.9921
+          },
+          "h14": {
+            "n_obs": 140,
+            "rmse": 0.8648,
+            "mae": 0.6476,
+            "nse": 0.9721
+          },
+          "h30": {
+            "n_obs": 105,
+            "rmse": 1.6859,
+            "mae": 1.31,
+            "nse": 0.861
+          }
+        }
+      },
+      {
+        "station_id": "Dasanapura_1",
+        "block": "Bangalore North",
+        "overall": {
+          "n_obs": 472,
+          "rmse": 0.793,
+          "mae": 0.6029,
+          "nse": 0.8801
+        },
+        "by_horizon": {
+          "h7": {
+            "n_obs": 159,
+            "rmse": 0.5395,
+            "mae": 0.4433,
+            "nse": 0.9463
+          },
+          "h14": {
+            "n_obs": 154,
+            "rmse": 0.6797,
+            "mae": 0.5429,
+            "nse": 0.9122
+          },
+          "h30": {
+            "n_obs": 159,
+            "rmse": 1.0621,
+            "mae": 0.8206,
+            "nse": 0.7725
+          }
+        }
+      },
+      {
+        "station_id": "Lalbagh Garden_1",
+        "block": "Bangalore City",
+        "overall": {
+          "n_obs": 527,
+          "rmse": 0.7774,
+          "mae": 0.4339,
+          "nse": 0.7201
+        },
+        "by_horizon": {
+          "h7": {
+            "n_obs": 185,
+            "rmse": 0.5023,
+            "mae": 0.2199,
+            "nse": 0.8919
+          },
+          "h14": {
+            "n_obs": 173,
+            "rmse": 0.7191,
+            "mae": 0.3993,
+            "nse": 0.7615
+          },
+          "h30": {
+            "n_obs": 169,
+            "rmse": 1.0387,
+            "mae": 0.7034,
+            "nse": 0.4493
+          }
+        }
+      },
+      {
+        "station_id": "Yelahanka_2",
+        "block": "Yelahanka",
+        "overall": {
+          "n_obs": 378,
+          "rmse": 0.7633,
+          "mae": 0.5479,
+          "nse": 0.3026
+        },
+        "by_horizon": {
+          "h7": {
+            "n_obs": 137,
+            "rmse": 0.6841,
+            "mae": 0.4802,
+            "nse": 0.4103
+          },
+          "h14": {
+            "n_obs": 126,
+            "rmse": 0.7535,
+            "mae": 0.5489,
+            "nse": 0.2943
+          },
+          "h30": {
+            "n_obs": 115,
+            "rmse": 0.8575,
+            "mae": 0.6274,
+            "nse": 0.1982
+          }
+        }
+      },
+      {
+        "station_id": "Indiranagar_1",
+        "block": "Bangalore East",
+        "overall": {
+          "n_obs": 508,
+          "rmse": 0.6344,
+          "mae": 0.4591,
+          "nse": 0.6542
+        },
+        "by_horizon": {
+          "h7": {
+            "n_obs": 183,
+            "rmse": 0.363,
+            "mae": 0.2512,
+            "nse": 0.8965
+          },
+          "h14": {
+            "n_obs": 172,
+            "rmse": 0.5884,
+            "mae": 0.4254,
+            "nse": 0.7257
+          },
+          "h30": {
+            "n_obs": 153,
+            "rmse": 0.8885,
+            "mae": 0.7457,
+            "nse": 0.1377
+          }
+        }
+      },
+      {
+        "station_id": "Bang Uni Ars Ls_1",
+        "block": "Bangalore South",
+        "overall": {
+          "n_obs": 509,
+          "rmse": 0.5185,
+          "mae": 0.3406,
+          "nse": 0.7783
+        },
+        "by_horizon": {
+          "h7": {
+            "n_obs": 178,
+            "rmse": 0.2191,
+            "mae": 0.1512,
+            "nse": 0.9517
+          },
+          "h14": {
+            "n_obs": 169,
+            "rmse": 0.3617,
+            "mae": 0.2694,
+            "nse": 0.8846
+          },
+          "h30": {
+            "n_obs": 162,
+            "rmse": 0.8095,
+            "mae": 0.6231,
+            "nse": 0.5672
+          }
+        }
+      },
+      {
+        "station_id": "Indian Institute Of Science_1",
+        "block": "Bangalore North",
+        "overall": {
+          "n_obs": 450,
+          "rmse": 0.5114,
+          "mae": 0.4093,
+          "nse": 0.9345
+        },
+        "by_horizon": {
+          "h7": {
+            "n_obs": 159,
+            "rmse": 0.1817,
+            "mae": 0.1683,
+            "nse": 0.9927
+          },
+          "h14": {
+            "n_obs": 150,
+            "rmse": 0.4015,
+            "mae": 0.3725,
+            "nse": 0.9592
+          },
+          "h30": {
+            "n_obs": 141,
+            "rmse": 0.7911,
+            "mae": 0.7201,
+            "nse": 0.8174
+          }
+        }
+      },
+      {
+        "station_id": "Adugodi_1",
+        "block": "Bangalore City",
+        "overall": {
+          "n_obs": 528,
+          "rmse": 0.3419,
+          "mae": 0.215,
+          "nse": 0.6179
+        },
+        "by_horizon": {
+          "h7": {
+            "n_obs": 183,
+            "rmse": 0.1771,
+            "mae": 0.1115,
+            "nse": 0.9034
+          },
+          "h14": {
+            "n_obs": 174,
+            "rmse": 0.3242,
+            "mae": 0.1934,
+            "nse": 0.6506
+          },
+          "h30": {
+            "n_obs": 171,
+            "rmse": 0.4694,
+            "mae": 0.3478,
+            "nse": 0.2429
+          }
+        }
+      },
+      {
+        "station_id": "Thalaghattapurapz_1",
+        "block": "Bangalore South",
+        "overall": {
+          "n_obs": 525,
+          "rmse": 0.2622,
+          "mae": 0.1878,
+          "nse": 0.9535
+        },
+        "by_horizon": {
+          "h7": {
+            "n_obs": 183,
+            "rmse": 0.1607,
+            "mae": 0.1195,
+            "nse": 0.984
+          },
+          "h14": {
+            "n_obs": 172,
+            "rmse": 0.2223,
+            "mae": 0.1727,
+            "nse": 0.9679
+          },
+          "h30": {
+            "n_obs": 170,
+            "rmse": 0.3668,
+            "mae": 0.2764,
+            "nse": 0.8943
+          }
+        }
+      },
+      {
+        "station_id": "Varathur_1",
+        "block": "Bangalore East",
+        "overall": {
+          "n_obs": 476,
+          "rmse": 0.2012,
+          "mae": 0.138,
+          "nse": 0.1549
+        },
+        "by_horizon": {
+          "h7": {
+            "n_obs": 182,
+            "rmse": 0.1295,
+            "mae": 0.088,
+            "nse": 0.6181
+          },
+          "h14": {
+            "n_obs": 164,
+            "rmse": 0.1761,
+            "mae": 0.1243,
+            "nse": 0.3409
+          },
+          "h30": {
+            "n_obs": 130,
+            "rmse": 0.2927,
+            "mae": 0.2254,
+            "nse": -0.5725
+          }
+        }
+      },
+      {
+        "station_id": "Anekal_2",
+        "block": "Anekal",
+        "overall": {
+          "n_obs": 518,
+          "rmse": 0.1952,
+          "mae": 0.1434,
+          "nse": 0.9333
+        },
+        "by_horizon": {
+          "h7": {
+            "n_obs": 180,
+            "rmse": 0.109,
+            "mae": 0.088,
+            "nse": 0.975
+          },
+          "h14": {
+            "n_obs": 171,
+            "rmse": 0.1673,
+            "mae": 0.1426,
+            "nse": 0.9495
+          },
+          "h30": {
+            "n_obs": 167,
+            "rmse": 0.2771,
+            "mae": 0.204,
+            "nse": 0.8871
+          }
+        }
+      },
+      {
+        "station_id": "Jayanagar_1",
+        "block": "Bangalore South",
+        "overall": {
+          "n_obs": 522,
+          "rmse": 0.1939,
+          "mae": 0.1537,
+          "nse": 0.9699
+        },
+        "by_horizon": {
+          "h7": {
+            "n_obs": 182,
+            "rmse": 0.1132,
+            "mae": 0.0927,
+            "nse": 0.9898
+          },
+          "h14": {
+            "n_obs": 172,
+            "rmse": 0.1729,
+            "mae": 0.148,
+            "nse": 0.9771
+          },
+          "h30": {
+            "n_obs": 168,
+            "rmse": 0.2689,
+            "mae": 0.2255,
+            "nse": 0.9391
+          }
+        }
+      },
+      {
+        "station_id": "Hesaraghatta Pz",
+        "block": "Yelahanka",
+        "overall": {
+          "n_obs": 523,
+          "rmse": 0.1727,
+          "mae": 0.1183,
+          "nse": 0.9155
+        },
+        "by_horizon": {
+          "h7": {
+            "n_obs": 183,
+            "rmse": 0.1257,
+            "mae": 0.0705,
+            "nse": 0.9522
+          },
+          "h14": {
+            "n_obs": 172,
+            "rmse": 0.1555,
+            "mae": 0.1119,
+            "nse": 0.9326
+          },
+          "h30": {
+            "n_obs": 168,
+            "rmse": 0.2256,
+            "mae": 0.177,
+            "nse": 0.8631
+          }
+        }
+      }
+    ],
+    "seasonal_naive": [
+      {
+        "station_id": "Cubbon Park_1",
+        "block": "Bangalore City",
+        "overall": {
+          "n_obs": 517,
+          "rmse": 5.7787,
+          "mae": 2.5883,
+          "nse": 0.8149
+        },
+        "by_horizon": {
+          "h7": {
+            "n_obs": 177,
+            "rmse": 3.121,
+            "mae": 1.3317,
+            "nse": 0.945
+          },
+          "h14": {
+            "n_obs": 169,
+            "rmse": 4.2358,
+            "mae": 2.0148,
+            "nse": 0.9013
+          },
+          "h30": {
+            "n_obs": 171,
+            "rmse": 8.5525,
+            "mae": 4.4559,
+            "nse": 0.5951
+          }
+        }
+      },
+      {
+        "station_id": "Hebbal2_2",
+        "block": "Bangalore North",
+        "overall": {
+          "n_obs": 502,
+          "rmse": 3.3355,
+          "mae": 2.4102,
+          "nse": 0.9313
+        },
+        "by_horizon": {
+          "h7": {
+            "n_obs": 175,
+            "rmse": 1.7358,
+            "mae": 1.3687,
+            "nse": 0.9821
+          },
+          "h14": {
+            "n_obs": 165,
+            "rmse": 2.4965,
+            "mae": 1.9575,
+            "nse": 0.9635
+          },
+          "h30": {
+            "n_obs": 162,
+            "rmse": 4.9872,
+            "mae": 3.9965,
+            "nse": 0.8304
+          }
+        }
+      },
+      {
+        "station_id": "Nimhans_1",
+        "block": "Bangalore City",
+        "overall": {
+          "n_obs": 520,
+          "rmse": 2.5675,
+          "mae": 1.5205,
+          "nse": -0.6269
+        },
+        "by_horizon": {
+          "h7": {
+            "n_obs": 184,
+            "rmse": 2.4436,
+            "mae": 1.3861,
+            "nse": -0.4327
+          },
+          "h14": {
+            "n_obs": 171,
+            "rmse": 2.617,
+            "mae": 1.5635,
+            "nse": -0.8643
+          },
+          "h30": {
+            "n_obs": 165,
+            "rmse": 2.6494,
+            "mae": 1.6259,
+            "nse": -0.6336
+          }
+        }
+      },
+      {
+        "station_id": "Bang Uni Ars Ls_1",
+        "block": "Bangalore South",
+        "overall": {
+          "n_obs": 509,
+          "rmse": 1.4003,
+          "mae": 0.9287,
+          "nse": -0.6173
+        },
+        "by_horizon": {
+          "h7": {
+            "n_obs": 178,
+            "rmse": 0.4522,
+            "mae": 0.3265,
+            "nse": 0.7944
+          },
+          "h14": {
+            "n_obs": 169,
+            "rmse": 0.9824,
+            "mae": 0.7349,
+            "nse": 0.1486
+          },
+          "h30": {
+            "n_obs": 162,
+            "rmse": 2.2202,
+            "mae": 1.7924,
+            "nse": -2.2558
+          }
+        }
+      },
+      {
+        "station_id": "Singasandra_1",
+        "block": "Bangalore South",
+        "overall": {
+          "n_obs": 401,
+          "rmse": 0.9267,
+          "mae": 0.6318,
+          "nse": 0.9656
+        },
+        "by_horizon": {
+          "h7": {
+            "n_obs": 156,
+            "rmse": 0.4153,
+            "mae": 0.3131,
+            "nse": 0.9934
+          },
+          "h14": {
+            "n_obs": 140,
+            "rmse": 0.7073,
+            "mae": 0.5664,
+            "nse": 0.9813
+          },
+          "h30": {
+            "n_obs": 105,
+            "rmse": 1.5351,
+            "mae": 1.1925,
+            "nse": 0.8847
+          }
+        }
+      },
+      {
+        "station_id": "Yelahanka_2",
+        "block": "Yelahanka",
+        "overall": {
+          "n_obs": 378,
+          "rmse": 0.8078,
+          "mae": 0.5866,
+          "nse": 0.2189
+        },
+        "by_horizon": {
+          "h7": {
+            "n_obs": 137,
+            "rmse": 0.693,
+            "mae": 0.4872,
+            "nse": 0.3949
+          },
+          "h14": {
+            "n_obs": 126,
+            "rmse": 0.8169,
+            "mae": 0.6247,
+            "nse": 0.1706
+          },
+          "h30": {
+            "n_obs": 115,
+            "rmse": 0.9174,
+            "mae": 0.6632,
+            "nse": 0.0823
+          }
+        }
+      },
+      {
+        "station_id": "Lalbagh Garden_1",
+        "block": "Bangalore City",
+        "overall": {
+          "n_obs": 527,
+          "rmse": 0.7757,
+          "mae": 0.4041,
+          "nse": 0.7213
+        },
+        "by_horizon": {
+          "h7": {
+            "n_obs": 185,
+            "rmse": 0.4614,
+            "mae": 0.1632,
+            "nse": 0.9088
+          },
+          "h14": {
+            "n_obs": 173,
+            "rmse": 0.6578,
+            "mae": 0.3046,
+            "nse": 0.8004
+          },
+          "h30": {
+            "n_obs": 169,
+            "rmse": 1.0956,
+            "mae": 0.7695,
+            "nse": 0.3873
+          }
+        }
+      },
+      {
+        "station_id": "Dasanapura_1",
+        "block": "Bangalore North",
+        "overall": {
+          "n_obs": 472,
+          "rmse": 0.7498,
+          "mae": 0.5723,
+          "nse": 0.8928
+        },
+        "by_horizon": {
+          "h7": {
+            "n_obs": 159,
+            "rmse": 0.5653,
+            "mae": 0.4545,
+            "nse": 0.9411
+          },
+          "h14": {
+            "n_obs": 154,
+            "rmse": 0.8058,
+            "mae": 0.6409,
+            "nse": 0.8767
+          },
+          "h30": {
+            "n_obs": 159,
+            "rmse": 0.8488,
+            "mae": 0.6236,
+            "nse": 0.8547
+          }
+        }
+      },
+      {
+        "station_id": "Indiranagar_1",
+        "block": "Bangalore East",
+        "overall": {
+          "n_obs": 508,
+          "rmse": 0.532,
+          "mae": 0.3709,
+          "nse": 0.7569
+        },
+        "by_horizon": {
+          "h7": {
+            "n_obs": 183,
+            "rmse": 0.3389,
+            "mae": 0.2132,
+            "nse": 0.9098
+          },
+          "h14": {
+            "n_obs": 172,
+            "rmse": 0.518,
+            "mae": 0.3451,
+            "nse": 0.7875
+          },
+          "h30": {
+            "n_obs": 153,
+            "rmse": 0.7075,
+            "mae": 0.5883,
+            "nse": 0.4532
+          }
+        }
+      },
+      {
+        "station_id": "Indian Institute Of Science_1",
+        "block": "Bangalore North",
+        "overall": {
+          "n_obs": 450,
+          "rmse": 0.3774,
+          "mae": 0.2914,
+          "nse": 0.9643
+        },
+        "by_horizon": {
+          "h7": {
+            "n_obs": 159,
+            "rmse": 0.1501,
+            "mae": 0.1325,
+            "nse": 0.995
+          },
+          "h14": {
+            "n_obs": 150,
+            "rmse": 0.2928,
+            "mae": 0.2606,
+            "nse": 0.9783
+          },
+          "h30": {
+            "n_obs": 141,
+            "rmse": 0.5814,
+            "mae": 0.5033,
+            "nse": 0.9014
+          }
+        }
+      },
+      {
+        "station_id": "Adugodi_1",
+        "block": "Bangalore City",
+        "overall": {
+          "n_obs": 528,
+          "rmse": 0.3614,
+          "mae": 0.2478,
+          "nse": 0.573
+        },
+        "by_horizon": {
+          "h7": {
+            "n_obs": 183,
+            "rmse": 0.1784,
+            "mae": 0.1216,
+            "nse": 0.9019
+          },
+          "h14": {
+            "n_obs": 174,
+            "rmse": 0.3221,
+            "mae": 0.2158,
+            "nse": 0.6551
+          },
+          "h30": {
+            "n_obs": 171,
+            "rmse": 0.5135,
+            "mae": 0.4155,
+            "nse": 0.094
+          }
+        }
+      },
+      {
+        "station_id": "Thalaghattapurapz_1",
+        "block": "Bangalore South",
+        "overall": {
+          "n_obs": 525,
+          "rmse": 0.2824,
+          "mae": 0.2168,
+          "nse": 0.946
+        },
+        "by_horizon": {
+          "h7": {
+            "n_obs": 183,
+            "rmse": 0.1676,
+            "mae": 0.1276,
+            "nse": 0.9825
+          },
+          "h14": {
+            "n_obs": 172,
+            "rmse": 0.2533,
+            "mae": 0.2017,
+            "nse": 0.9583
+          },
+          "h30": {
+            "n_obs": 170,
+            "rmse": 0.3888,
+            "mae": 0.3281,
+            "nse": 0.8812
+          }
+        }
+      },
+      {
+        "station_id": "Jayanagar_1",
+        "block": "Bangalore South",
+        "overall": {
+          "n_obs": 522,
+          "rmse": 0.2541,
+          "mae": 0.1341,
+          "nse": 0.9483
+        },
+        "by_horizon": {
+          "h7": {
+            "n_obs": 182,
+            "rmse": 0.0757,
+            "mae": 0.0466,
+            "nse": 0.9954
+          },
+          "h14": {
+            "n_obs": 172,
+            "rmse": 0.1588,
+            "mae": 0.096,
+            "nse": 0.9807
+          },
+          "h30": {
+            "n_obs": 168,
+            "rmse": 0.4106,
+            "mae": 0.268,
+            "nse": 0.8581
+          }
+        }
+      },
+      {
+        "station_id": "Anekal_2",
+        "block": "Anekal",
+        "overall": {
+          "n_obs": 518,
+          "rmse": 0.2044,
+          "mae": 0.1354,
+          "nse": 0.9269
+        },
+        "by_horizon": {
+          "h7": {
+            "n_obs": 180,
+            "rmse": 0.0834,
+            "mae": 0.0609,
+            "nse": 0.9854
+          },
+          "h14": {
+            "n_obs": 171,
+            "rmse": 0.162,
+            "mae": 0.1224,
+            "nse": 0.9526
+          },
+          "h30": {
+            "n_obs": 167,
+            "rmse": 0.3085,
+            "mae": 0.2289,
+            "nse": 0.8601
+          }
+        }
+      },
+      {
+        "station_id": "Varathur_1",
+        "block": "Bangalore East",
+        "overall": {
+          "n_obs": 476,
+          "rmse": 0.1969,
+          "mae": 0.1116,
+          "nse": 0.1907
+        },
+        "by_horizon": {
+          "h7": {
+            "n_obs": 182,
+            "rmse": 0.0705,
+            "mae": 0.0485,
+            "nse": 0.8867
+          },
+          "h14": {
+            "n_obs": 164,
+            "rmse": 0.1391,
+            "mae": 0.0987,
+            "nse": 0.5891
+          },
+          "h30": {
+            "n_obs": 130,
+            "rmse": 0.3326,
+            "mae": 0.2162,
+            "nse": -1.0304
+          }
+        }
+      },
+      {
+        "station_id": "Hesaraghatta Pz",
+        "block": "Yelahanka",
+        "overall": {
+          "n_obs": 523,
+          "rmse": 0.1409,
+          "mae": 0.1024,
+          "nse": 0.9438
+        },
+        "by_horizon": {
+          "h7": {
+            "n_obs": 183,
+            "rmse": 0.0533,
+            "mae": 0.0424,
+            "nse": 0.9914
+          },
+          "h14": {
+            "n_obs": 172,
+            "rmse": 0.1,
+            "mae": 0.084,
+            "nse": 0.9722
+          },
+          "h30": {
+            "n_obs": 168,
+            "rmse": 0.2202,
+            "mae": 0.1865,
+            "nse": 0.8696
+          }
+        }
+      }
+    ]
+  },
+  "promotion_gates": {
+    "h7": {
+      "horizon": 7,
+      "promoted": false,
+      "champion_model": null,
+      "registered_model_name": "aquifer-blr-h7",
+      "alias": null,
+      "candidates": [
+        {
+          "model": "lgbm_delta",
+          "bengaluru_rmse": 1.5833,
+          "bengaluru_nse": 0.9798,
+          "naive_bengaluru_rmse": 1.6381,
+          "naive_bengaluru_nse": 0.9783,
+          "rmse_improvement_pct": 3.35,
+          "passed": false,
+          "reason": "Bengaluru RMSE improvement 3.35% < 5.0%"
+        },
+        {
+          "model": "lstm_torch",
+          "bengaluru_rmse": 1.5659,
+          "bengaluru_nse": 0.9802,
+          "naive_bengaluru_rmse": 1.6381,
+          "naive_bengaluru_nse": 0.9783,
+          "rmse_improvement_pct": 4.41,
+          "passed": false,
+          "reason": "Bengaluru RMSE improvement 4.41% < 5.0%"
+        }
+      ]
+    },
+    "h14": {
+      "horizon": 14,
+      "promoted": true,
+      "champion_model": "lstm_torch",
+      "registered_model_name": "aquifer-blr-h14",
+      "alias": "champion",
+      "candidates": [
+        {
+          "model": "lgbm_delta",
+          "bengaluru_rmse": 2.074,
+          "bengaluru_nse": 0.9648,
+          "naive_bengaluru_rmse": 2.1267,
+          "naive_bengaluru_nse": 0.963,
+          "rmse_improvement_pct": 2.48,
+          "passed": false,
+          "reason": "Bengaluru RMSE improvement 2.48% < 5.0%"
+        },
+        {
+          "model": "lstm_torch",
+          "bengaluru_rmse": 1.9865,
+          "bengaluru_nse": 0.9677,
+          "naive_bengaluru_rmse": 2.1267,
+          "naive_bengaluru_nse": 0.963,
+          "rmse_improvement_pct": 6.59,
+          "passed": true,
+          "reason": "Passed all promotion gates"
+        }
+      ]
+    },
+    "h30": {
+      "horizon": 30,
+      "promoted": true,
+      "champion_model": "lstm_torch",
+      "registered_model_name": "aquifer-blr-h30",
+      "alias": "champion",
+      "candidates": [
+        {
+          "model": "lgbm_delta",
+          "bengaluru_rmse": 3.0602,
+          "bengaluru_nse": 0.9207,
+          "naive_bengaluru_rmse": 3.5213,
+          "naive_bengaluru_nse": 0.8949,
+          "rmse_improvement_pct": 13.09,
+          "passed": true,
+          "reason": "Passed all promotion gates"
+        },
+        {
+          "model": "lstm_torch",
+          "bengaluru_rmse": 2.9913,
+          "bengaluru_nse": 0.9242,
+          "naive_bengaluru_rmse": 3.5213,
+          "naive_bengaluru_nse": 0.8949,
+          "rmse_improvement_pct": 15.05,
+          "passed": true,
+          "reason": "Passed all promotion gates"
+        }
+      ]
+    }
+  },
+  "mlflow": {
+    "tracking_uri": "sqlite:///mlflow.db",
+    "run_ids": {
+      "seasonal_naive": "63391a815c934a92b407807e0c991637",
+      "lgbm_delta": "cbc4360f7c464ba7a8605245953e6b55",
+      "lstm_torch": "00fce76082a9401baede90c76967b599"
+    },
+    "registry": {
+      "h7": {
+        "registered_model_name": "aquifer-blr-h7",
+        "promoted": false,
+        "reason": "lgbm_delta: Bengaluru RMSE improvement 3.35% < 5.0%; lstm_torch: Bengaluru RMSE improvement 4.41% < 5.0%"
+      },
+      "h14": {
+        "registered_model_name": "aquifer-blr-h14",
+        "promoted": true,
+        "champion_model": "lstm_torch",
+        "version": 1,
+        "alias": "champion",
+        "run_id": "00fce76082a9401baede90c76967b599"
+      },
+      "h30": {
+        "registered_model_name": "aquifer-blr-h30",
+        "promoted": true,
+        "champion_model": "lstm_torch",
+        "version": 1,
+        "alias": "champion",
+        "run_id": "00fce76082a9401baede90c76967b599"
+      }
+    }
+  }
+}
