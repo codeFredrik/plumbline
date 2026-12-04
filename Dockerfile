@@ -1,4 +1,4 @@
-# Stage 1: Build CPU-only Python environment with uv
+# Stage 1: Build lean serving Python environment with uv (zero Torch/Evidently/Prefect/MLflow)
 FROM python:3.12-slim AS builder
 
 COPY --from=ghcr.io/astral-sh/uv:0.12.0 /uv /uvx /bin/
@@ -9,14 +9,11 @@ COPY pyproject.toml uv.lock README.md ./
 COPY src/ ./src/
 
 RUN uv venv /app/.venv \
-    && uv pip install --python /app/.venv/bin/python --no-cache-dir \
-       --index-url https://download.pytorch.org/whl/cpu torch \
-    && uv export --frozen --no-dev --no-hashes --no-emit-project \
-       | grep -v -E '^(torch|nvidia-|triton)' > /tmp/requirements.txt \
-    && uv pip install --python /app/.venv/bin/python --no-cache-dir -r /tmp/requirements.txt \
+    && uv export --frozen --only-group serving --no-hashes --no-emit-project > /tmp/requirements-serving.txt \
+    && uv pip install --python /app/.venv/bin/python --no-cache-dir -r /tmp/requirements-serving.txt \
     && uv pip install --python /app/.venv/bin/python --no-cache-dir --no-deps .
 
-# Stage 2: Minimal runtime image for Hugging Face Spaces (non-root user 1000, port 7860)
+# Stage 2: Minimal runtime image for Render Free ($0/mo, 512 MB RAM) & Hugging Face Spaces
 FROM python:3.12-slim AS runtime
 
 RUN useradd -m -u 1000 user
@@ -38,4 +35,4 @@ USER user
 
 EXPOSE 7860
 
-CMD ["uvicorn", "aquifer_ops.serving.api:app", "--host", "0.0.0.0", "--port", "7860"]
+CMD ["sh", "-c", "uvicorn aquifer_ops.serving.api:app --host 0.0.0.0 --port ${PORT:-7860}"]

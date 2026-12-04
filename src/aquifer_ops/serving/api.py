@@ -1,29 +1,28 @@
-"""FastAPI serving backend for AquiferOps-BLR."""
+"""FastAPI serving backend for Plumbline (zero-Torch, zero-Polars runtime)."""
 
 from __future__ import annotations
 
 import json
 import logging
-import os
-import pickle
 from contextlib import asynccontextmanager
+from datetime import date
 from pathlib import Path
 from typing import Any
 
-import mlflow
-import numpy as np
-import polars as pl
+import pandas as pd
 import yaml
-from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from aquifer_ops.features.panel_builder import WEATHER_WINDOWS
-from aquifer_ops.models.lstm_torch import LSTMDeltaForecaster
-from aquifer_ops.models.naive import SeasonalNaiveForecaster
 from aquifer_ops.serving.dashboard import render_dashboard
+from aquifer_ops.serving.runtime import (
+    NumpyLSTMForecaster,
+    RuntimeLightGBMForecaster,
+    RuntimeSeasonalNaiveForecaster,
+    apply_recent_shocks_pd,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -62,6 +61,12 @@ class PredictRequest(BaseModel):
     pumping_shock_pct: float = Field(0.0, ge=-50.0, le=100.0)
 
 
+def _to_date(val: Any) -> date:
+    if isinstance(val, date):
+        return val
+    return pd.Timestamp(val).date()
+
+
 def _load_serving_bundle() -> dict[str, Any]:
     reports_dir = Path("reports")
     serving_dir = Path("artifacts/serving")
@@ -78,44 +83,39 @@ def _load_serving_bundle() -> dict[str, Any]:
         if (serving_dir / "bengaluru_panel_recent.parquet").exists()
         else curated_dir / "panel_features.parquet"
     )
-    panel_df = (
-        pl.read_parquet(panel_path)
-        .filter(pl.col("is_bengaluru") == 1)
-        .with_columns(pl.col("date").cast(pl.Date))
-        .sort(["station_id", "date"])
-    )
+    panel_df = pd.read_parquet(panel_path, engine="pyarrow")
+    panel_df = panel_df[panel_df["is_bengaluru"] == 1].copy()
+    panel_df["date"] = pd.to_datetime(panel_df["date"]).dt.date
+    panel_df = panel_df.sort_values(["station_id", "date"]).reset_index(drop=True)
 
     bt_path = (
         serving_dir / "bengaluru_backtest_recent.parquet"
         if (serving_dir / "bengaluru_backtest_recent.parquet").exists()
         else curated_dir / "backtest_predictions.parquet"
     )
-    backtest_preds = (
-        pl.read_parquet(bt_path).filter(pl.col("is_bengaluru") == 1)
-        if bt_path.exists()
-        else pl.DataFrame()
-    )
+    if bt_path.exists():
+        backtest_preds = pd.read_parquet(bt_path, engine="pyarrow")
+        backtest_preds = backtest_preds[backtest_preds["is_bengaluru"] == 1].copy()
+        backtest_preds["target_date"] = pd.to_datetime(backtest_preds["target_date"]).dt.date
+    else:
+        backtest_preds = pd.DataFrame()
 
     models: dict[str, Any] = {}
-    models_pkl = serving_dir / "models.pkl"
-    if models_pkl.exists():
-        with models_pkl.open("rb") as fh:
-            models = pickle.load(fh)
-    else:
-        load_dotenv()
-        env_uri = os.getenv("MLFLOW_TRACKING_URI", "").strip()
-        tracking_uri = (
-            env_uri if env_uri and "your_dagshub_username" not in env_uri else "sqlite:///mlflow.db"
-        )
-        try:
-            mlflow.set_tracking_uri(tracking_uri)
-            m30 = mlflow.pyfunc.load_model("models:/aquifer-blr-h30@champion").unwrap_python_model()
-            models["lstm_torch"] = m30._bundle["forecaster"]
-        except Exception as exc:  # noqa: BLE001
-            logger.warning("MLflow champion load fallback in API startup: %s", exc)
-        models["seasonal_naive"] = SeasonalNaiveForecaster().fit(panel_df)
+    try:
+        models["lstm_numpy"] = NumpyLSTMForecaster.load(serving_dir)
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("NumpyLSTMForecaster unavailable in %s: %s", serving_dir, exc)
 
-    # Index station status from phase1_sensor_health.json
+    try:
+        models["lgbm_delta"] = RuntimeLightGBMForecaster.load(serving_dir)
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("RuntimeLightGBMForecaster unavailable in %s: %s", serving_dir, exc)
+
+    try:
+        models["seasonal_naive"] = RuntimeSeasonalNaiveForecaster.load(serving_dir)
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("RuntimeSeasonalNaiveForecaster unavailable in %s: %s", serving_dir, exc)
+
     health_status_map: dict[str, dict[str, Any]] = {}
     for cohort_key in ("bengaluru_urban", "bengaluru_rural"):
         for st in sensor_health["station_health"][cohort_key]["stations"]:
@@ -272,7 +272,6 @@ def get_bengaluru_stations(
             continue
         records.append(_format_station_record(cfg, forecast_map, health_map))
 
-    # Sort active stations by projected 30d drawdown descending, corrupted at bottom
     records.sort(
         key=lambda r: (
             1 if r["status"] == "corrupted" else 0,
@@ -281,16 +280,15 @@ def get_bengaluru_stations(
         )
     )
 
-    # Compute 6 CGWB Urban assessment block rollups
     blocks: list[dict[str, Any]] = []
     for block_name, exp_pct in BLOCK_EXPLOITATION_PCT.items():
         b_stns = [r for r in records if r["cgwb_block"] == block_name]
         active = [r for r in b_stns if r["pred_delta_30d"] is not None]
         mean_delta = (
-            round(float(np.mean([r["pred_delta_30d"] for r in active])), 4) if active else None
+            round(sum(r["pred_delta_30d"] for r in active) / len(active), 4) if active else None
         )
         mean_depth = (
-            round(float(np.mean([r["current_depth_bgl_m"] for r in active])), 4) if active else None
+            round(sum(r["current_depth_bgl_m"] for r in active) / len(active), 4) if active else None
         )
         blocks.append(
             {
@@ -338,39 +336,47 @@ def get_station_history(
         cfg_match, bundle["forecast_map"], bundle["health_status_map"]
     )
 
+    panel_df: pd.DataFrame = bundle["panel_df"]
     panel_st = (
-        bundle["panel_df"]
-        .filter((pl.col("station_id") == station_id) & pl.col("depth_bgl_m").is_not_null())
-        .sort("date")
+        panel_df[(panel_df["station_id"] == station_id) & panel_df["depth_bgl_m"].notna()]
+        .sort_values("date")
         .tail(180)
     )
     observed_180d = [
         {
-            "date": row["date"].isoformat(),
-            "depth_bgl_m": round(float(row["depth_bgl_m"]), 4),
-            "daily_range_m": (
-                round(float(row["daily_range_m"]), 4) if row["daily_range_m"] is not None else None
-            ),
+            "date": _to_date(d).isoformat(),
+            "depth_bgl_m": round(float(depth), 4),
+            "daily_range_m": round(float(dr), 4) if pd.notna(dr) else None,
         }
-        for row in panel_st.iter_rows(named=True)
+        for d, depth, dr in zip(
+            panel_st["date"].tolist(),
+            panel_st["depth_bgl_m"].tolist(),
+            panel_st["daily_range_m"].tolist(),
+            strict=True,
+        )
     ]
 
     valid_h = horizon if horizon in (7, 14, 30) else 30
-    bt_df = bundle["backtest_preds"]
+    bt_df: pd.DataFrame = bundle["backtest_preds"]
     backtest_comparison: dict[str, list[dict[str, Any]]] = {}
-    if not bt_df.is_empty():
-        st_bt = bt_df.filter(
-            (pl.col("station_id") == station_id) & (pl.col("horizon") == valid_h)
-        ).sort("target_date")
+    if not bt_df.empty:
+        st_bt = bt_df[
+            (bt_df["station_id"] == station_id) & (bt_df["horizon"] == valid_h)
+        ].sort_values("target_date")
         for m_name in ("seasonal_naive", "lgbm_delta", "lstm_torch"):
-            sub = st_bt.filter(pl.col("model") == m_name)
+            sub = st_bt[st_bt["model"] == m_name]
             backtest_comparison[m_name] = [
                 {
-                    "date": r["target_date"].isoformat(),
-                    "y_true_depth_m": round(float(r["y_true_depth_m"]), 4),
-                    "y_pred_depth_m": round(float(r["y_pred_depth_m"]), 4),
+                    "date": _to_date(td).isoformat(),
+                    "y_true_depth_m": round(float(yt), 4),
+                    "y_pred_depth_m": round(float(yp), 4),
                 }
-                for r in sub.iter_rows(named=True)
+                for td, yt, yp in zip(
+                    sub["target_date"].tolist(),
+                    sub["y_true_depth_m"].tolist(),
+                    sub["y_pred_depth_m"].tolist(),
+                    strict=True,
+                )
             ]
 
     fc = bundle["forecast_map"].get(station_id)
@@ -410,53 +416,6 @@ def get_station_history(
     }
 
 
-def _apply_recent_shocks(
-    station_history: pl.DataFrame,
-    rainfall_shock_pct: float,
-    et0_shock_pct: float,
-    pumping_shock_pct: float,
-) -> pl.DataFrame:
-    """Proportionally perturb the latest 60-day meteorological and pumping features."""
-    rain_mult = 1.0 + rainfall_shock_pct / 100.0
-    et0_mult = 1.0 + et0_shock_pct / 100.0
-    pump_mult = 1.0 + pumping_shock_pct / 100.0
-    soil_mult = 1.0 + 0.15 * (rainfall_shock_pct / 100.0) - 0.15 * (et0_shock_pct / 100.0)
-
-    n = station_history.height
-    mask = pl.int_range(0, n) >= max(0, n - 60)
-
-    def _shock(col: str, expr: pl.Expr) -> pl.Expr:
-        return pl.when(mask).then(expr).otherwise(pl.col(col)).alias(col)
-
-    exprs: list[pl.Expr] = [
-        _shock("precipitation_sum", (pl.col("precipitation_sum") * rain_mult).clip(0.0, None)),
-        _shock(
-            "et0_fao_evapotranspiration",
-            (pl.col("et0_fao_evapotranspiration") * et0_mult).clip(0.0, 15.0),
-        ),
-        _shock(
-            "soil_moisture_28_to_100cm_mean",
-            (pl.col("soil_moisture_28_to_100cm_mean") * soil_mult).clip(0.02, 0.65),
-        ),
-        _shock("soil_moisture_14", (pl.col("soil_moisture_14") * soil_mult).clip(0.02, 0.65)),
-        _shock("daily_range_input", (pl.col("daily_range_input") * pump_mult).clip(0.0, None)),
-        _shock("daily_range_roll7", (pl.col("daily_range_roll7") * pump_mult).clip(0.0, None)),
-    ]
-    for win in WEATHER_WINDOWS:
-        exprs.extend(
-            [
-                _shock(f"precip_sum_{win}", (pl.col(f"precip_sum_{win}") * rain_mult).clip(0.0, None)),
-                _shock(f"et0_sum_{win}", (pl.col(f"et0_sum_{win}") * et0_mult).clip(0.0, None)),
-                _shock(
-                    f"water_deficit_{win}",
-                    pl.col(f"precip_sum_{win}") * rain_mult - pl.col(f"et0_sum_{win}") * et0_mult,
-                ),
-            ]
-        )
-
-    return station_history.with_columns(exprs)
-
-
 @app.post("/v1/predict")
 def simulate_scenario(request: Request, body: PredictRequest) -> dict[str, Any]:
     """Run baseline vs shocked 7/14/30d scenario simulation for an active Bengaluru station."""
@@ -478,50 +437,55 @@ def simulate_scenario(request: Request, body: PredictRequest) -> dict[str, Any]:
             ),
         )
 
-    st_history = (
-        bundle["panel_df"].filter(pl.col("station_id") == body.station_id).sort("date")
-    )
-    latest_row = st_history.filter(pl.col("depth_bgl_m").is_not_null()).tail(1)
-    if latest_row.is_empty():
+    panel_df: pd.DataFrame = bundle["panel_df"]
+    st_history = panel_df[panel_df["station_id"] == body.station_id].sort_values("date")
+    valid_obs = st_history[st_history["depth_bgl_m"].notna()]
+    if valid_obs.empty:
         raise HTTPException(
             status_code=422,
             detail=f"Station '{body.station_id}' has no valid observed readings.",
         )
 
-    origin_date = latest_row["date"][0]
-    current_depth = round(float(latest_row["depth_bgl_m"][0]), 4)
-    st_history_up_to_origin = st_history.filter(pl.col("date") <= origin_date)
+    latest_row = valid_obs.iloc[-1:].copy()
+    origin_date = _to_date(latest_row["date"].iloc[0])
+    raw_depth = float(latest_row["depth_bgl_m"].iloc[0])
+    current_depth = round(raw_depth, 4)
+    district = str(cfg_match.get("district", latest_row["district"].iloc[0]))
+    doy = origin_date.timetuple().tm_yday
 
-    shocked_history = _apply_recent_shocks(
+    st_history_up_to_origin = st_history[st_history["date"] <= origin_date]
+    shocked_history = apply_recent_shocks_pd(
         st_history_up_to_origin,
         rainfall_shock_pct=body.rainfall_shock_pct,
         et0_shock_pct=body.et0_shock_pct,
         pumping_shock_pct=body.pumping_shock_pct,
     )
-    shocked_latest = shocked_history.tail(1)
+    shocked_latest = shocked_history.iloc[-1:].copy()
 
     models = bundle["models"]
-    naive_model: SeasonalNaiveForecaster | None = models.get("seasonal_naive")
-    lstm_model: LSTMDeltaForecaster | None = models.get("lstm_torch")
-    lgbm_model = models.get("lgbm_delta")
+    naive_model: RuntimeSeasonalNaiveForecaster | None = models.get("seasonal_naive")
+    lstm_model: NumpyLSTMForecaster | None = models.get("lstm_numpy")
+    lgbm_model: RuntimeLightGBMForecaster | None = models.get("lgbm_delta")
 
-    def _run_suite(origin_df: pl.DataFrame, hist_df: pl.DataFrame) -> dict[str, float]:
-        p7 = (
-            float(naive_model.predict(origin_df)[7][0])
+    def _run_suite(hist_df: pd.DataFrame) -> dict[str, float]:
+        naive_preds = (
+            naive_model.predict_station(body.station_id, district, doy, raw_depth)
             if naive_model is not None
-            else current_depth
+            else None
         )
+        p7 = float(naive_preds[7]) if naive_preds is not None else raw_depth
         if lstm_model is not None:
-            lstm_preds = lstm_model.predict(origin_df, history_panel=hist_df)
-            p14 = float(lstm_preds[14][0])
-            p30 = float(lstm_preds[30][0])
-        elif naive_model is not None:
-            n_preds = naive_model.predict(origin_df)
-            p14 = float(n_preds[14][0])
-            p30 = float(n_preds[30][0])
+            lstm_preds = lstm_model.predict_station(
+                body.station_id, origin_date, raw_depth, hist_df
+            )
+            p14 = float(lstm_preds[14])
+            p30 = float(lstm_preds[30])
+        elif naive_preds is not None:
+            p14 = float(naive_preds[14])
+            p30 = float(naive_preds[30])
         else:
-            p14 = current_depth
-            p30 = current_depth
+            p14 = raw_depth
+            p30 = raw_depth
         return {
             "h7": round(p7, 4),
             "h14": round(p14, 4),
@@ -531,13 +495,13 @@ def simulate_scenario(request: Request, body: PredictRequest) -> dict[str, Any]:
             "delta_30d": round(p30 - current_depth, 4),
         }
 
-    baseline = _run_suite(latest_row, st_history_up_to_origin)
-    scenario = _run_suite(shocked_latest, shocked_history)
+    baseline = _run_suite(st_history_up_to_origin)
+    scenario = _run_suite(shocked_history)
 
     lgbm_cmp: dict[str, dict[str, float]] | None = None
     if lgbm_model is not None:
-        lgbm_base = lgbm_model.predict(latest_row)
-        lgbm_scen = lgbm_model.predict(shocked_latest)
+        lgbm_base = lgbm_model.predict_df(latest_row)
+        lgbm_scen = lgbm_model.predict_df(shocked_latest)
         lgbm_cmp = {
             "baseline": {
                 "h7": round(float(lgbm_base[7][0]), 4),

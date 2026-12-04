@@ -35,6 +35,16 @@ Evaluated across 4 rolling-origin folds (`2025-03-15`, `2025-06-15`, `2025-10-01
 - **Phase 1 Sensor Gate**: Quarantines `76,072` anomalous readings statewide (`7,819` in Bengaluru) and halts automated retraining (`retrain_halted: true`) when >30% of active Bengaluru Urban stations are `stale`/`stuck`/`corrupted` (currently `35.29%`: 11 `ok`, 5 `stale`, 1 `corrupted`).
 - **Phase 3 Evidently v0.7+ Monitor**: Matches the latest 30-day window (`2026-10-28..2026-11-26`) against exact year-over-year calendar windows (`2023–2025`), combining PSI, Wasserstein, and realized residual tracking with the Phase 1 outage circuit breaker.
 
+## Training-vs-Serving Decoupling & Render Free Deployment
+
+To deploy cleanly within **Render Free ($0/mo, 512 MB RAM)** without sacrificing PyTorch, Evidently, or Prefect in offline pipelines:
+
+- **Offline / CI Training & Monitoring**: Full workspace dependencies (`torch`, `evidently`, `prefect`, `mlflow`, `dvc`, `duckdb`, `polars`, `scikit-learn`) run data ingestion, 4-fold backtests, Evidently drift audits, and artifact export (`uv run python -m aquifer_ops.serving.export_bundle`).
+- **Lean Serving Container (`Dockerfile`)**: Installs only the `[dependency-groups].serving` slice (`fastapi`, `uvicorn[standard]`, `jinja2`, `numpy`, `pandas`, `pyarrow`, `lightgbm`, `pyyaml`). Live `POST /v1/predict` runs the exported `@champion` LSTM via a zero-Torch pure-NumPy runtime (`src/aquifer_ops/serving/runtime.py` + `artifacts/serving/lstm_champion.npz`) alongside native LightGBM Booster `.txt` files and Bengaluru-scoped `seasonal_naive.json`.
+- **Render Blueprint (`render.yaml`)**:
+  1. Push this repository to GitHub (or trigger the Render Blueprint directly from `render.yaml`).
+  2. In Render, choose **New + -> Blueprint** and select the repository; Render provisions the `plumbline` Free Docker web service (`healthCheckPath: /health`, `autoDeploy: true`) and binds `$PORT` automatically (`--port ${PORT:-7860}`).
+
 ## Local & Container Execution
 
 ```bash

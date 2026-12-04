@@ -18,6 +18,7 @@ data/curated/telemetry_daily.parquet
 data/curated/quarantine_audit.parquet
 data/curated/quarantine_jumps.parquet
 data/curated/weather_daily.parquet
+artifacts/serving/models.pkl
 tests/
 reports/ui_audit/
 *.pdf

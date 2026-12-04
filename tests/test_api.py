@@ -195,3 +195,51 @@ def test_ui_layout_parity_and_regression_guards() -> None:
     for cls_name in (".masthead", ".briefing-grid", ".drift-grid", ".evidently-drawer"):
         assert cls_name in css, f"Missing CSS selector {cls_name} in workbench.css"
 
+
+def test_numpy_lstm_serving_parity_on_hebbal2_2() -> None:
+    """Zero-Torch NumpyLSTMForecaster matches PyTorch LSTMDeltaForecaster within 1e-3 m."""
+    import pickle
+    from pathlib import Path
+
+    import pandas as pd
+    import polars as pl
+
+    from aquifer_ops.serving.runtime import NumpyLSTMForecaster, apply_recent_shocks_pd
+
+    serving_dir = Path("artifacts/serving")
+    with (serving_dir / "models.pkl").open("rb") as fh:
+        bundle_models = pickle.load(fh)
+    torch_lstm = bundle_models["lstm_torch"]
+    numpy_lstm = NumpyLSTMForecaster.load(serving_dir)
+
+    panel_pl = (
+        pl.read_parquet(serving_dir / "bengaluru_panel_recent.parquet")
+        .filter(pl.col("station_id") == "Hebbal2_2")
+        .with_columns(pl.col("date").cast(pl.Date))
+        .sort("date")
+    )
+    latest_pl = panel_pl.filter(pl.col("depth_bgl_m").is_not_null()).tail(1)
+    origin_date = latest_pl["date"][0]
+    raw_depth = float(latest_pl["depth_bgl_m"][0])
+    hist_pl = panel_pl.filter(pl.col("date") <= origin_date)
+
+    hist_pd = hist_pl.to_pandas()
+    hist_pd["date"] = pd.to_datetime(hist_pd["date"]).dt.date
+
+    # Baseline parity check
+    torch_base = torch_lstm.predict(latest_pl, history_panel=hist_pl)
+    numpy_base = numpy_lstm.predict_station("Hebbal2_2", origin_date, raw_depth, hist_pd)
+    for h in (7, 14, 30):
+        diff = abs(float(torch_base[h][0]) - float(numpy_base[h]))
+        assert diff < 1e-3, f"Baseline parity mismatch at h={h}: diff={diff}"
+
+    # Shocked (-30% rain, +25% ET0, +40% pumping) parity check
+    shocked_pd = apply_recent_shocks_pd(hist_pd, -30.0, 25.0, 40.0)
+    shocked_pl = pl.from_pandas(shocked_pd).with_columns(pl.col("date").cast(pl.Date))
+    torch_scen = torch_lstm.predict(shocked_pl.tail(1), history_panel=shocked_pl)
+    numpy_scen = numpy_lstm.predict_station("Hebbal2_2", origin_date, raw_depth, shocked_pd)
+    for h in (7, 14, 30):
+        diff = abs(float(torch_scen[h][0]) - float(numpy_scen[h]))
+        assert diff < 1e-3, f"Scenario parity mismatch at h={h}: diff={diff}"
+
+
