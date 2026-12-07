@@ -24,15 +24,10 @@ mlruns/
 mlartifacts/
 .env
 reports/ui_audit/
+*.pdf
 
 # IDE / OS
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
-
-*.pdf
-
-*.pdf
-
-*.pdf

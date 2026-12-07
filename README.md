@@ -1,61 +1,87 @@
----
-title: Plumbline
-emoji: 💧
-colorFrom: blue
-colorTo: teal
-sdk: docker
-app_port: 7860
-short_description: Bengaluru groundwater telemetry, forecasting, and drift-defense workbench
----
-
 # Plumbline
 
-**Plumbline** is an end-to-end, zero-cost MLOps workbench for **Bengaluru & Karnataka groundwater telemetry, forecasting, sensor health gating, and seasonality-aware drift defense**.
+**Bengaluru Groundwater Telemetry, Forecasting & Seasonality-Aware Drift Workbench**
 
-## Hydrogeological & Engineering Principles
+Live Workbench: [https://plumbline.onrender.com](https://plumbline.onrender.com)
 
-- **Strict Sign Normalization**: Internal targets are positive `depth_bgl_m` (meters below ground level, asserted within `0–350 m`). Positive raw NWDP readings (`+1.00 m` error sentinels and polarity-corrupted stations such as `Kannamangala_2`, `Horalagallu`, and `Kanasvadi_1`) are quarantined *before* sign inversion.
-- **No Fake Ward Interpolation**: Bengaluru Urban has only 17 telemetric CGWB DWLR stations across 369 GBA wards sitting over a fractured hard-rock aquifer. Per-ward IDW/Kriging choropleths are disabled; forecasts are served at station level and rolled up to the 6 IN-GRES Over-Exploited assessment blocks.
-- **Zero Look-Ahead Leakage**: Strictly chronological purged splits (`origin_date + horizon <= cutoff_date`), lagged-only telemetry, and causal rolling Open-Meteo Archive + Forecast meteorological features.
-- **Extrapolation Defense**: LightGBM predicts first differences (`delta_depth = depth[t+h] - depth[t]`); PyTorch LSTM models 60-day standardized sequences with learned station embeddings.
+![Plumbline Workbench](docs/workbench_preview.png)
 
-## Phase 2 4-Fold Chronological Backtest Summary
+## System Overview & Hydrogeological Grounding
 
-Evaluated across 4 rolling-origin folds (`2025-03-15`, `2025-06-15`, `2025-10-01`, `2026-01-15`) over 60-day holdouts (`453,486` predictions):
+**Plumbline** (`aquifer_ops`) forecasts 7-, 14-, and 30-day groundwater depth across **17 CGWB telemetric DWLR stations** in Bengaluru Urban (plus **15 Bangalore Rural buffer stations**, `32` Bengaluru stations total), trained on a statewide Karnataka panel (`394` stations).
 
-| Cohort | Horizon | Seasonal-Naive RMSE / NSE | LightGBM-Delta RMSE / NSE | PyTorch LSTM RMSE / NSE | `@champion` Gate |
+- **Positive Depth Normalization**: All internal depths are stored as positive `depth_bgl_m` (meters below ground level, asserted within `0–350 m`). Raw NWDP negative meter conventions are inverted (`depth_bgl_m = -1 * raw_value`) only *after* quarantining positive raw error sentinels (`+1.00 m`) and polarity-corrupted stations (such as `Kannamangala_2`, `Horalagallu`, and `Kanasvadi_1`).
+- **No Synthetic Ward Interpolation**: Bengaluru Urban sits atop a fractured crystalline granite-gneiss aquifer where neighboring borewells intersect disconnected fractures and only 17 telemetric DWLRs cover 369 GBA wards. Per-ward IDW or Kriging choropleths are intentionally disabled; predictions are served strictly at station level and aggregated to the **6 official CGWB IN-GRES Over-Exploited assessment blocks**:
+  - `Bangalore East` (`395.0%` IN-GRES extraction; Whitefield / Mahadevapura periphery stress belt)
+  - `Bangalore City` (`242.1%` IN-GRES extraction; urban core)
+  - `Bangalore North` (Hebbal / IISc / Dasanapura gradient)
+  - `Bangalore South` (Electronic City / Singasandra / Bannerghatta corridor)
+  - `Yelahanka` (Northern peri-urban growth belt)
+  - `Anekal` (Southern industrial / peri-urban belt)
+- **Zero Look-Ahead Leakage**: Enforces chronological purged splits (`origin_date + horizon <= cutoff_date`) with lagged-only telemetry and causal Open-Meteo Archive + Forecast rolling meteorological windows.
+
+## Architecture & Training-vs-Serving Decoupling
+
+Plumbline separates heavyweight offline training/monitoring from an ultra-lean container runtime built for **Render Free ($0/mo, 512 MB RAM)**:
+
+```text
+Offline / CI Pipeline (Full Workspace)
+  CGWB NWDP + India-WRIS + Open-Meteo
+    -> Pandera Sensor Validation & Quarantine Gate
+    -> DuckDB / Polars Causal Feature Store
+    -> 4-Fold Purged Backtest & MLflow @champion Registry
+    -> Evidently v0.7+ Calendar-Matched Drift Monitor
+    -> export_bundle.py (Pure-NumPy LSTM .npz + LightGBM .txt + Seasonal-Naive .json)
+
+Live Serving Container (Dockerfile -> Render Free)
+  [dependency-groups].serving + libgomp1 (Zero torch, evidently, prefect, mlflow, dvc, polars)
+    -> FastAPI + Jinja2 Broadsheet UI & Interactive Stress Simulator
+    -> Measured live worker footprint: 183.73 MB RSS (203.30 MB peak RSS)
+```
+
+## Horizon-Routed Forecasting Models
+
+Evaluated across 4 chronological rolling-origin folds (`2025-03-15`, `2025-06-15`, `2025-10-01`, `2026-01-15`) over 60-day holdouts (`453,486` predictions). Models are promoted to `@champion` only if they beat the Seasonal-Naive baseline on Bengaluru-cohort RMSE by >=5% and achieve NSE > 0.70:
+
+| Horizon | Active Serving Route | Seasonal-Naive (BLR Urban RMSE / NSE) | LightGBM-Delta (BLR Urban RMSE / NSE) | PyTorch LSTM (BLR Urban RMSE / NSE) | Promotion Gate Outcome |
 |---|---|---:|---:|---:|---|
-| Bengaluru Urban | 7d | 1.1381 / 0.9898 | 1.2127 / 0.9884 | 1.1187 / 0.9901 | Rejected (<5% vs Naive) |
-| Bengaluru Urban | 14d | 1.4929 / 0.9825 | 1.6804 / 0.9779 | **1.4535 / 0.9834** | **`lstm_torch@champion`** (+6.59% BLR cohort) |
-| Bengaluru Urban | 30d | 2.8004 / 0.9385 | 2.9006 / 0.9340 | **2.6157 / 0.9464** | **`lstm_torch@champion`** (+15.05% BLR cohort) |
-| Karnataka-wide | 30d | 3.3911 / 0.9057 | **2.8774 / 0.9321** | 2.9895 / 0.9267 | — |
+| `7d` (`h7`) | `seasonal_naive` | `1.1381 / 0.9898` | `1.2127 / 0.9884` | `1.1187 / 0.9901` | ML rejected (<5% improvement over Naive) |
+| `14d` (`h14`) | `lstm_torch@champion` (NumPy runtime) | `1.4929 / 0.9825` | `1.6804 / 0.9779` | `1.4535 / 0.9834` | Promoted (+6.59% Bengaluru-cohort RMSE gain) |
+| `30d` (`h30`) | `lstm_torch@champion` (NumPy runtime) | `2.8004 / 0.9385` | `2.9006 / 0.9340` | `2.6157 / 0.9464` | Promoted (+15.05% Bengaluru-cohort RMSE gain) |
 
-## Sensor Health & Seasonality-Aware Drift Circuit Breaker
+At inference time, `POST /v1/predict` also computes **LightGBM-Delta** challenger comparisons alongside an interactive **60-day stress scenario simulator** (`rainfall_shock_pct`, `et0_shock_pct`, `pumping_shock_pct`) using exact-parity NumPy LSTM weights (`max abs diff < 1e-3 m` vs. PyTorch).
 
-- **Phase 1 Sensor Gate**: Quarantines `76,072` anomalous readings statewide (`7,819` in Bengaluru) and halts automated retraining (`retrain_halted: true`) when >30% of active Bengaluru Urban stations are `stale`/`stuck`/`corrupted` (currently `35.29%`: 11 `ok`, 5 `stale`, 1 `corrupted`).
-- **Phase 3 Evidently v0.7+ Monitor**: Matches the latest 30-day window (`2026-10-28..2026-11-26`) against exact year-over-year calendar windows (`2023–2025`), combining PSI, Wasserstein, and realized residual tracking with the Phase 1 outage circuit breaker.
+## Seasonality-Aware Drift & Outage Circuit Breaker
 
-## Training-vs-Serving Decoupling & Render Free Deployment
+- **Calendar-Matched Drift Engine**: Uses **Evidently v0.7+** to compare the latest 30-day window (`2026-10-28` to `2026-11-26`) against matched year-over-year historical windows (`2023–2025`), monitoring covariate PSI and Wasserstein distance across `precip_sum_30`, `et0_sum_30`, `daily_range_m`, and `soil_moisture_14`, plus realized residual RMSE ratios and directional drawdown bias.
+- **Sensor-Outage Circuit Breaker**: Phase 1 validation quarantines `76,072` anomalous readings statewide (`7,819` in Bengaluru). Automated continuous retraining is halted (`retrain_halted: true`) whenever more than **30.0%** of Bengaluru Urban stations are `stale`, `stuck`, or `corrupted` (currently `35.29%`: `11 ok`, `5 stale`, `1 corrupted`), preventing telemetry outages from triggering spurious retraining.
 
-To deploy cleanly within **Render Free ($0/mo, 512 MB RAM)** without sacrificing PyTorch, Evidently, or Prefect in offline pipelines:
+## REST API Endpoints
 
-- **Offline / CI Training & Monitoring**: Full workspace dependencies (`torch`, `evidently`, `prefect`, `mlflow`, `dvc`, `duckdb`, `polars`, `scikit-learn`) run data ingestion, 4-fold backtests, Evidently drift audits, and artifact export (`uv run python -m aquifer_ops.serving.export_bundle`).
-- **Lean Serving Container (`Dockerfile`)**: Installs only the `[dependency-groups].serving` slice (`fastapi`, `uvicorn[standard]`, `jinja2`, `numpy`, `pandas`, `pyarrow`, `lightgbm`, `pyyaml`). Live `POST /v1/predict` runs the exported `@champion` LSTM via a zero-Torch pure-NumPy runtime (`src/aquifer_ops/serving/runtime.py` + `artifacts/serving/lstm_champion.npz`) alongside native LightGBM Booster `.txt` files and Bengaluru-scoped `seasonal_naive.json`.
-- **Render Free Docker Web Service**:
-  1. Push this repository to GitHub.
-  2. In Render, choose **New + -> Web Service**, select **Docker** runtime and **Free** plan, set **Health Check Path** to `/health`, and deploy (Render binds `$PORT` automatically via `exec /app/.venv/bin/uvicorn ... --port ${PORT:-7860}`).
+| Method & Path | Purpose |
+|---|---|
+| `GET /` | Interactive Plumbline telemetry, hydrograph, simulator, and drift workbench UI |
+| `GET /health` | Service status, active horizon models, MLflow run IDs, and circuit-breaker state |
+| `GET /v1/stations/bengaluru` | Station-level forecasts and 6 CGWB block rollups (`?include_rural=true` for 32 stations) |
+| `GET /v1/stations/{station_id}/history` | Latest 180-day observed depth, backtest model traces, and 7/14/30d forecast trajectory |
+| `POST /v1/predict` | Baseline vs. shocked 7/14/30d scenario inference (`rainfall_shock_pct`, `et0_shock_pct`, `pumping_shock_pct`) |
+| `GET /v1/drift/summary` | JSON payload of calendar-matched PSI, Wasserstein metrics, residual audit, and gate verdict |
+| `GET /v1/drift/report` | Standalone interactive Evidently v0.7+ HTML report |
 
-## Local & Container Execution
+## Local Development & Testing
 
 ```bash
+# Install full dev/training environment
+uv sync
+
 # Run API & Dashboard locally
-uv run uvicorn aquifer_ops.serving.api:app --host 0.0.0.0 --port 7860
+uv run uvicorn aquifer_ops.serving.api:app --host 127.0.0.1 --port 7860
 
-# Build & run Docker container
-docker build -t plumbline:local .
-docker run --rm -p 7860:7860 plumbline:local
-
-# Run full test & lint checks
+# Run linter and full test suite
 uv run ruff check .
 uv run pytest -q
+
+# Build & run lean serving container (Render / HF Spaces compatible)
+docker build -t plumbline:local .
+docker run --rm --memory=512m -e PORT=10000 -p 10000:10000 plumbline:local
 ```

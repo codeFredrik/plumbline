@@ -13,6 +13,7 @@ data/raw/
 data/interim/
 data/curated/
 artifacts/serving/models.pkl
+docs/
 reports/ui_audit/
 tests/
 *.pdf
