@@ -41,9 +41,9 @@ To deploy cleanly within **Render Free ($0/mo, 512 MB RAM)** without sacrificing
 
 - **Offline / CI Training & Monitoring**: Full workspace dependencies (`torch`, `evidently`, `prefect`, `mlflow`, `dvc`, `duckdb`, `polars`, `scikit-learn`) run data ingestion, 4-fold backtests, Evidently drift audits, and artifact export (`uv run python -m aquifer_ops.serving.export_bundle`).
 - **Lean Serving Container (`Dockerfile`)**: Installs only the `[dependency-groups].serving` slice (`fastapi`, `uvicorn[standard]`, `jinja2`, `numpy`, `pandas`, `pyarrow`, `lightgbm`, `pyyaml`). Live `POST /v1/predict` runs the exported `@champion` LSTM via a zero-Torch pure-NumPy runtime (`src/aquifer_ops/serving/runtime.py` + `artifacts/serving/lstm_champion.npz`) alongside native LightGBM Booster `.txt` files and Bengaluru-scoped `seasonal_naive.json`.
-- **Render Blueprint (`render.yaml`)**:
-  1. Push this repository to GitHub (or trigger the Render Blueprint directly from `render.yaml`).
-  2. In Render, choose **New + -> Blueprint** and select the repository; Render provisions the `plumbline` Free Docker web service (`healthCheckPath: /health`, `autoDeploy: true`) and binds `$PORT` automatically (`--port ${PORT:-7860}`).
+- **Render Free Docker Web Service**:
+  1. Push this repository to GitHub.
+  2. In Render, choose **New + -> Web Service**, select **Docker** runtime and **Free** plan, set **Health Check Path** to `/health`, and deploy (Render binds `$PORT` automatically via `exec /app/.venv/bin/uvicorn ... --port ${PORT:-7860}`).
 
 ## Local & Container Execution
 

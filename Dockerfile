@@ -16,11 +16,14 @@ RUN uv venv /app/.venv \
 # Stage 2: Minimal runtime image for Render Free ($0/mo, 512 MB RAM) & Hugging Face Spaces
 FROM python:3.12-slim AS runtime
 
-RUN useradd -m -u 1000 user
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libgomp1 \
+    && rm -rf /var/lib/apt/lists/* \
+    && useradd -m -u 1000 user
 
 WORKDIR /app
 
-COPY --from=builder /app/.venv /app/.venv
+COPY --from=builder --chown=user:user /app/.venv /app/.venv
 COPY --chown=user:user src/ /app/src/
 COPY --chown=user:user configs/ /app/configs/
 COPY --chown=user:user reports/ /app/reports/
@@ -35,4 +38,4 @@ USER user
 
 EXPOSE 7860
 
-CMD ["sh", "-c", "uvicorn aquifer_ops.serving.api:app --host 0.0.0.0 --port ${PORT:-7860}"]
+CMD ["sh", "-c", "exec /app/.venv/bin/uvicorn aquifer_ops.serving.api:app --host 0.0.0.0 --port ${PORT:-7860}"]

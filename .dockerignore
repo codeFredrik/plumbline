@@ -11,15 +11,9 @@ mlruns/
 mlartifacts/
 data/raw/
 data/interim/
-data/curated/panel_features.parquet
-data/curated/backtest_predictions.parquet
-data/curated/aquifer.duckdb
-data/curated/telemetry_daily.parquet
-data/curated/quarantine_audit.parquet
-data/curated/quarantine_jumps.parquet
-data/curated/weather_daily.parquet
+data/curated/
 artifacts/serving/models.pkl
-tests/
 reports/ui_audit/
+tests/
 *.pdf
 .env
