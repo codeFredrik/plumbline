@@ -262,7 +262,7 @@ class RuntimeLightGBMForecaster:
             if booster is None:
                 preds[h] = np.clip(origin.copy(), 0.0, 350.0)
             else:
-                pred_delta = np.asarray(booster.predict(x_eval), dtype=np.float64)
+                pred_delta = np.asarray(booster.predict(x_eval, num_threads=1), dtype=np.float64)
                 preds[h] = np.clip(origin + pred_delta, 0.0, 350.0)
         return preds
 

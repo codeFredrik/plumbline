@@ -10,9 +10,10 @@ from pathlib import Path
 from typing import Any
 
 import pandas as pd
+import pyarrow as pa
 import yaml
 from fastapi import FastAPI, HTTPException, Query, Request
-from fastapi.responses import HTMLResponse
+from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -68,6 +69,9 @@ def _to_date(val: Any) -> date:
 
 
 def _load_serving_bundle() -> dict[str, Any]:
+    pa.set_cpu_count(1)
+    pa.set_io_thread_count(1)
+
     reports_dir = Path("reports")
     serving_dir = Path("artifacts/serving")
     curated_dir = Path("data/curated")
@@ -84,7 +88,8 @@ def _load_serving_bundle() -> dict[str, Any]:
         else curated_dir / "panel_features.parquet"
     )
     panel_df = pd.read_parquet(panel_path, engine="pyarrow")
-    panel_df = panel_df[panel_df["is_bengaluru"] == 1].copy()
+    if (panel_df["is_bengaluru"] != 1).any():
+        panel_df = panel_df[panel_df["is_bengaluru"] == 1].copy()
     panel_df["date"] = pd.to_datetime(panel_df["date"]).dt.date
     panel_df = panel_df.sort_values(["station_id", "date"]).reset_index(drop=True)
 
@@ -95,7 +100,8 @@ def _load_serving_bundle() -> dict[str, Any]:
     )
     if bt_path.exists():
         backtest_preds = pd.read_parquet(bt_path, engine="pyarrow")
-        backtest_preds = backtest_preds[backtest_preds["is_bengaluru"] == 1].copy()
+        if (backtest_preds["is_bengaluru"] != 1).any():
+            backtest_preds = backtest_preds[backtest_preds["is_bengaluru"] == 1].copy()
         backtest_preds["target_date"] = pd.to_datetime(backtest_preds["target_date"]).dt.date
     else:
         backtest_preds = pd.DataFrame()
@@ -542,10 +548,10 @@ def get_drift_summary(request: Request) -> dict[str, Any]:
     return _get_bundle(request)["drift_summary"]
 
 
-@app.get("/v1/drift/report", response_class=HTMLResponse)
-def get_drift_report(request: Request) -> HTMLResponse:
+@app.get("/v1/drift/report", response_class=FileResponse)
+def get_drift_report(request: Request) -> FileResponse:
     """Serve standalone interactive Evidently v0.7+ HTML drift report."""
     html_path: Path = _get_bundle(request)["drift_html_path"]
     if not html_path.exists():
         raise HTTPException(status_code=404, detail="reports/latest_drift.html not found.")
-    return HTMLResponse(content=html_path.read_text(encoding="utf-8"))
+    return FileResponse(path=html_path, media_type="text/html")
